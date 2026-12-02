@@ -94,13 +94,13 @@ bottom of Android Studio and paste it to Claude.
 
 ## Phase 1 — Speaking prototype
 
-Status: not started
+Status: **domain part done; the Android part waits for the Phase 0 test**
 
 One hard-coded question. The app speaks, listens, and shows the transcript.
 
 Tasks:
 
-- [ ] `TextSpeaker` and `SpeechToText` interfaces in `:domain`.
+- [x] `TextSpeaker` and `SpeechToText` interfaces in `:domain`.
 - [ ] `AndroidTextSpeaker` (built-in text-to-speech).
 - [ ] `AndroidSpeechToText` (built-in speech recognizer, prefer offline).
 - [ ] Ask for the microphone permission.
@@ -123,18 +123,22 @@ Done when (test on the phone):
 
 ## Phase 2 — Lesson engine
 
-Status: not started
+Status: **domain part done (70 unit tests); the Android part is not started**
+
+The domain part was written early, while the build PC was not ready. It
+needs no phone and is fully tested on the dev server.
 
 Load a lesson from JSON. All four step types, answer checking, feedback,
 retry.
 
 Tasks:
 
-- [ ] Lesson models, `LessonParser`, `LessonValidator`, with unit tests.
-- [ ] `TextNormalizer` and `KeywordAnswerChecker`, with unit tests.
-- [ ] `LessonSession` (step order, attempts, Continue rule), with unit tests.
-- [ ] `AssetCourseRepository` and the example lesson from
-      [LESSON_FORMAT.md](LESSON_FORMAT.md) in the assets.
+- [x] Lesson models, `LessonParser`, `LessonValidator`, with unit tests.
+- [x] `TextNormalizer` and `KeywordAnswerChecker`, with unit tests.
+- [x] `LessonSession` (step order, attempts, Continue rule), with unit tests.
+- [x] The example lesson from [LESSON_FORMAT.md](LESSON_FORMAT.md) in the
+      assets, and a unit test that validates every lesson file.
+- [ ] `AssetCourseRepository`.
 - [ ] Lesson screen for Listen, Repeat, Answer, Mini-story.
 - [ ] Feedback: transcript, good, missing, model answer as text and audio.
 - [ ] Try again / Continue, and a "lesson finished" screen.
@@ -166,7 +170,8 @@ Tasks:
 - [ ] You provide the lesson texts.
 - [ ] Agree on the list of units and lessons.
 - [ ] Turn the texts into JSON files (`course.json` + lesson files).
-- [ ] Unit test that validates every lesson file.
+- [x] Unit test that validates every lesson file (done in Phase 2:
+      `CourseContentTest`).
 - [ ] Tune keyword checks with the results of your real tests.
 
 Done when:

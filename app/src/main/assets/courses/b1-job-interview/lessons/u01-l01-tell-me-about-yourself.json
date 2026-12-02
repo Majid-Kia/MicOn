@@ -1,0 +1,147 @@
+{
+  "formatVersion": 1,
+  "id": "u01-l01-tell-me-about-yourself",
+  "title": "Tell me about yourself",
+  "summary": "Introduce yourself at the start of an interview.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "At the start of the interview",
+      "lines": [
+        { "speaker": "Interviewer", "text": "Good morning, Lena. Thank you for coming in today." },
+        { "speaker": "Lena", "text": "Good morning. Thank you for inviting me." },
+        { "speaker": "Interviewer", "text": "Let's start with a simple question. Can you tell me about yourself?" },
+        { "speaker": "Lena", "text": "Of course. My name is Lena Novak, and I work as a sales assistant. I have three years of experience in a busy clothing shop." },
+        { "speaker": "Interviewer", "text": "What do you enjoy most about your job?" },
+        { "speaker": "Lena", "text": "I really enjoy helping customers. I am also good at solving problems quickly." },
+        { "speaker": "Interviewer", "text": "And why are you looking for a new job?" },
+        { "speaker": "Lena", "text": "I am looking for a new challenge, and I would like to grow in a bigger company." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "Thank you for inviting me."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "I have three years of experience in a busy clothing shop."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "I am looking for a new challenge."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Lena's interview",
+      "story": "Lena is twenty-six years old. She works as a sales assistant in a clothing shop. She has worked there for three years. Lena likes her job because she enjoys helping customers. But the shop is small, and she wants a new challenge. Last week, she applied for a job at a big department store. Today she has an interview at ten o'clock. She feels a little nervous, but she is well prepared.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "How old is Lena?",
+          "check": { "keywordGroups": [ { "label": "her age", "anyOf": ["twenty six"] } ] },
+          "modelAnswers": ["She is twenty-six years old."]
+        },
+        {
+          "id": "q2",
+          "question": "Where does Lena work?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["shop", "store"] } ] },
+          "modelAnswers": ["She works in a clothing shop."]
+        },
+        {
+          "id": "q3",
+          "question": "What is her job?",
+          "check": { "keywordGroups": [ { "label": "her job", "anyOf": ["sales assistant"] } ] },
+          "modelAnswers": ["She is a sales assistant."]
+        },
+        {
+          "id": "q4",
+          "question": "How long has she worked there?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["three years"] } ] },
+          "modelAnswers": ["She has worked there for three years."]
+        },
+        {
+          "id": "q5",
+          "question": "Why does Lena like her job?",
+          "check": {
+            "keywordGroups": [
+              { "label": "helping", "anyOf": ["help*"] },
+              { "label": "customers", "anyOf": ["customer*", "people"] }
+            ]
+          },
+          "modelAnswers": ["Because she enjoys helping customers."]
+        },
+        {
+          "id": "q6",
+          "question": "Is the shop big or small?",
+          "check": { "keywordGroups": [ { "label": "the size", "anyOf": ["small"] } ] },
+          "modelAnswers": ["It is small."]
+        },
+        {
+          "id": "q7",
+          "question": "What does Lena want?",
+          "check": { "keywordGroups": [ { "label": "what she wants", "anyOf": ["challenge", "new job"] } ] },
+          "modelAnswers": ["She wants a new challenge."]
+        },
+        {
+          "id": "q8",
+          "question": "Where did she apply for a job?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["department store"] } ] },
+          "modelAnswers": ["She applied at a big department store."]
+        },
+        {
+          "id": "q9",
+          "question": "What time is her interview?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["ten"] } ] },
+          "modelAnswers": ["It is at ten o'clock."]
+        },
+        {
+          "id": "q10",
+          "question": "How does Lena feel?",
+          "check": { "keywordGroups": [ { "label": "her feeling", "anyOf": ["nervous"] } ] },
+          "modelAnswers": ["She feels a little nervous."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "Can you tell me about yourself?",
+      "hint": "Say your name, your job, and how much experience you have.",
+      "check": {
+        "keywordGroups": [
+          { "label": "your name", "anyOf": ["my name is", "i am"] },
+          { "label": "your job", "anyOf": ["i work", "i am working", "my job", "i am a", "i am an", "i study", "student"] },
+          { "label": "your experience", "anyOf": ["experience", "year*", "month*", "worked", "have been working"] }
+        ],
+        "minGroups": 2,
+        "minWords": 10
+      },
+      "modelAnswers": [
+        "My name is Lena Novak, and I work as a sales assistant. I have three years of experience in a clothing shop.",
+        "I am a customer service agent with two years of experience. I enjoy helping people and solving problems."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "Why are you looking for a new job?",
+      "hint": "Give one or two reasons. Stay positive.",
+      "check": {
+        "keywordGroups": [
+          { "label": "what you want", "anyOf": ["i want", "i would like", "i am looking for", "i hope"] },
+          { "label": "a reason", "anyOf": ["challenge", "grow", "learn*", "develop*", "career", "opportunit*", "skills"] }
+        ],
+        "minWords": 8
+      },
+      "modelAnswers": [
+        "I am looking for a new challenge, and I would like to grow in a bigger company.",
+        "I want to learn new skills and develop my career."
+      ]
+    }
+  ]
+}

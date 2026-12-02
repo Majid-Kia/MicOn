@@ -87,8 +87,12 @@ needs to be downloaded. Both builds read their versions from the same file,
 | `content` | `LessonParser`, `LessonValidator` | Turn JSON text into models. Check the rules of the lesson format. |
 | `checker` | `AnswerChecker`, `KeywordAnswerChecker`, `TextNormalizer`, `CheckResult` | Check a transcript. |
 | `speech` | `SpeechToText`, `TextSpeaker`, `SpeechEvent`, `SpeechError` | Interfaces for the speech services. |
-| `session` | `LessonSession`, `SessionState` | The rules of one lesson run: current step, attempt count, when Continue unlocks. |
-| `repo` | `CourseRepository`, `ProgressRepository` | Interfaces for loading lessons and saving progress. |
+| `session` | `LessonSession`, `SessionItem`, `SessionState` | The rules of one lesson run: current item, attempt count, when Continue unlocks. |
+| `repo` | `CourseRepository`, `ProgressRepository` (Phase 4) | Interfaces for loading lessons and saving progress. |
+
+A `SessionItem` is one screen of a lesson. Listen, Repeat and Answer steps
+are one item each. A mini-story step becomes several items: the story
+first, then one item for each question.
 
 ### `:app` — `com.micon.app`
 
@@ -141,6 +145,7 @@ data class CheckResult(
     val good: List<String>,        // labels (or words) that were found
     val missing: List<String>,     // labels (or words) that were not found
     val modelAnswer: String,
+    val tooShort: Boolean = false, // failed because the answer had too few words
 )
 ```
 

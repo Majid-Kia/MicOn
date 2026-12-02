@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "id": "b1-job-interview",
+  "title": "Job Interview English",
+  "level": "B1",
+  "topic": "job-interview",
+  "language": "en-US",
+  "units": [
+    {
+      "id": "u01",
+      "title": "Introducing yourself",
+      "lessons": [
+        "u01-l01-tell-me-about-yourself"
+      ]
+    }
+  ]
+}
