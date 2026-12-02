@@ -1,0 +1,295 @@
+# Architecture
+
+MicOn is an Android app that makes English learners speak. The app asks a
+question out loud, listens to the spoken answer, checks it, and gives
+feedback.
+
+## Android words used in this document
+
+| Word | Meaning |
+|---|---|
+| APK | The app file that is installed on the phone. |
+| Gradle | The build tool. `gradlew` is a script in the project that downloads the right Gradle version by itself. |
+| Module | A part of the project that Gradle builds separately. |
+| Activity | One app window. This app has only one; all screens are drawn inside it. |
+| Jetpack Compose | Android's UI toolkit. A screen is a Kotlin function. |
+| ViewModel | A class that holds the state of a screen and survives screen rotation. |
+| StateFlow | A value that the UI can watch. When it changes, the screen redraws. |
+| Room | Android's library for a local SQLite database. |
+| Assets | Files packed into the APK unchanged. The lessons are assets. |
+| Manifest | `AndroidManifest.xml`. It declares the app's activity and permissions. |
+| Runtime permission | A permission the user must allow in a dialog, like the microphone. |
+| minSdk | The oldest Android version the app supports. 26 = Android 8.0. |
+| adb | The tool that installs apps and reads logs from a phone over USB. |
+
+## Two machines
+
+The code is written on one machine and built on another.
+
+| | Dev server (where the code is written) | Build PC (where the phone is) |
+|---|---|---|
+| Can reach Google's servers | **No** (blocked by the network) | Yes |
+| Android SDK | Cannot be installed | Installed with Android Studio |
+| Builds | Only the `:domain` module | Everything |
+| Runs | Unit tests of `:domain` | The app on the phone |
+
+The Android SDK and all Android libraries are downloaded from Google's
+servers, so the Android part cannot be compiled on the dev server. This is
+the main reason for the two modules below.
+
+## Modules
+
+```
+MicOn/
+  domain/   pure Kotlin. No Android code. Builds and tests on any machine.
+  app/      the Android app. Builds only on the build PC.
+```
+
+`:app` depends on `:domain`. `:domain` depends on nothing in Android.
+
+Why two modules instead of one:
+
+- Everything in `:domain` can be compiled and unit-tested on the dev server
+  before it is pushed.
+- The compiler guarantees that the answer checker is pure Kotlin. Android
+  code cannot be imported there by mistake.
+
+On the dev server the build runs with `-PdomainOnly`, which leaves `:app`
+out of the build so that nothing from Google needs to be downloaded.
+
+## Layers
+
+```
+ ui      (app)     Compose screens + ViewModels
+  |
+  v
+ domain  (domain)  models, interfaces, answer checker, lesson session
+  ^
+  |
+ data    (app)     lesson files, Room database, Android speech services
+```
+
+- `ui` and `data` both depend on `domain`. They do not depend on each other.
+- `ui` only sees interfaces from `domain`. It never sees `SpeechRecognizer`,
+  Room, or JSON.
+
+## Packages and main classes
+
+### `:domain` — `com.micon.domain`
+
+| Package | Classes | Job |
+|---|---|---|
+| `model` | `Course`, `CourseUnit`, `Lesson`, `Step` (`ListenStep`, `RepeatStep`, `AnswerStep`, `MiniStoryStep`), `SpokenQuestion`, `AnswerCheck`, `KeywordGroup` | The lesson data. Same shape as the JSON in [LESSON_FORMAT.md](LESSON_FORMAT.md). |
+| `content` | `LessonParser`, `LessonValidator` | Turn JSON text into models. Check the rules of the lesson format. |
+| `checker` | `AnswerChecker`, `KeywordAnswerChecker`, `TextNormalizer`, `CheckResult` | Check a transcript. |
+| `speech` | `SpeechToText`, `TextSpeaker`, `SpeechEvent`, `SpeechError` | Interfaces for the speech services. |
+| `session` | `LessonSession`, `SessionState` | The rules of one lesson run: current step, attempt count, when Continue unlocks. |
+| `repo` | `CourseRepository`, `ProgressRepository` | Interfaces for loading lessons and saving progress. |
+
+### `:app` — `com.micon.app`
+
+| Package | Classes | Job |
+|---|---|---|
+| (root) | `MainActivity`, `MicOnApp` (Application), `AppContainer` | App start and manual dependency injection. |
+| `ui.navigation` | `AppNavHost`, routes | Navigation Compose. |
+| `ui.home` | `HomeScreen`, `HomeViewModel` | Courses, units, lessons, locks (Phase 4). |
+| `ui.lesson` | `LessonScreen`, `LessonViewModel`, one composable per step type | The core loop. |
+| `ui.settings` | `SettingsScreen`, `SettingsViewModel` | Speech speed (Phase 5). |
+| `ui.theme` | Material 3 theme | Colors and type. |
+| `data.content` | `AssetCourseRepository` | Reads `assets/courses/` and calls `LessonParser`. |
+| `data.progress` | `AppDatabase`, `LessonProgressEntity`, `LessonProgressDao`, `RoomProgressRepository` | Saved progress in Room (Phase 4). |
+| `data.speech` | `AndroidSpeechToText`, `AndroidTextSpeaker` | The built-in Android speech services. |
+
+## The three replaceable interfaces
+
+All three are in `:domain`. The UI uses only these.
+
+```kotlin
+interface TextSpeaker {
+    /** Speaks the text. Returns when the speech is finished. */
+    suspend fun speak(text: String, options: SpeakOptions = SpeakOptions())
+    fun stop()
+}
+
+interface SpeechToText {
+    /** Opens the microphone. The flow ends after Final or Error. */
+    fun listen(languageTag: String): Flow<SpeechEvent>
+    fun stop()
+}
+
+sealed interface SpeechEvent {
+    data object Ready : SpeechEvent                       // microphone is open
+    data class Partial(val text: String) : SpeechEvent    // live text while speaking
+    data class Final(val alternatives: List<String>) : SpeechEvent
+    data class Error(val error: SpeechError) : SpeechEvent
+}
+
+enum class SpeechError { NOTHING_HEARD, NO_PERMISSION, NO_NETWORK, UNAVAILABLE, BUSY, OTHER }
+
+interface AnswerChecker {
+    suspend fun checkRepeat(alternatives: List<String>, target: String, minSimilarity: Double): CheckResult
+    suspend fun checkAnswer(alternatives: List<String>, question: SpokenQuestion): CheckResult
+}
+
+data class CheckResult(
+    val passed: Boolean,
+    val transcript: String,        // the alternative that scored best
+    val good: List<String>,        // labels (or words) that were found
+    val missing: List<String>,     // labels (or words) that were not found
+    val modelAnswer: String,
+)
+```
+
+Notes:
+
+- `AnswerChecker` is `suspend` so that a later AI checker (a network call)
+  fits the same interface. The version 1 checker does no waiting.
+- The recognizer often returns several possible transcripts
+  (`alternatives`). The checker uses the one that scores best.
+- To replace a part later: write a new class for the interface and change
+  one line in `AppContainer`.
+
+## Data flow of one speaking step
+
+```
+LessonScreen  <--- StateFlow<LessonUiState> ---  LessonViewModel
+     |  user taps                                   |      |       |
+     +--------------------------------------------->|      |       |
+                                        TextSpeaker-+      |       +-LessonSession
+                                        SpeechToText-------+         AnswerChecker
+```
+
+1. `LessonViewModel` asks `LessonSession` for the current step.
+2. It calls `TextSpeaker.speak(question)`. The screen shows the text.
+3. When the speech is finished, it calls `SpeechToText.listen()`. The
+   microphone opens only now, so the app does not record its own voice.
+4. `Partial` events update the live transcript on the screen.
+5. On `Final`, it calls `AnswerChecker`. On `Error`, the screen shows what
+   went wrong and a "Try again" button. An error is not an attempt.
+6. It gives the `CheckResult` to `LessonSession`, which counts the attempt
+   and decides if Continue is unlocked.
+7. The screen shows the feedback: transcript, good, missing, model answer
+   (text and a button to hear it).
+8. The user taps "Try again" (back to 3) or "Continue" (next step).
+
+`LessonUiState` for a speaking step moves through these phases:
+
+```
+Speaking -> Listening -> Checking -> Feedback --Try again--> Listening
+                                        |
+                                        +--Continue (if unlocked)--> next step
+```
+
+### The Continue rule
+
+Lives in `LessonSession`, with unit tests:
+
+- Listen step: Continue unlocks when the audio has played once.
+- Repeat, Answer, Mini-story question: Continue unlocks when the answer
+  **passes**, or after **3** failed attempts.
+- Only a spoken answer with a transcript counts as an attempt.
+
+## Answer checking
+
+Pure Kotlin, in `:domain`. Details and examples are in
+[LESSON_FORMAT.md](LESSON_FORMAT.md).
+
+- `TextNormalizer`: lowercase, remove punctuation, make short forms long
+  (`I'm` -> `i am`), turn digits 0-99 into words.
+- Repeat: similarity = (words of the target sentence found in the
+  transcript, in order) / (words in the target sentence).
+- Answer and mini-story: keyword groups, `minGroups`, `minWords`. An answer
+  very close to a model answer also passes.
+
+## Speech on Android
+
+The test phone has **Android 10** (API 29). This decides what is possible.
+
+### Speech recognition (`AndroidSpeechToText`)
+
+- Uses `android.speech.SpeechRecognizer`. On most phones the Google app
+  provides this service.
+- Android 12 and newer: use the on-device recognizer when the phone has one.
+- Android 8 to 11 (the test phone): there is no separate on-device
+  recognizer. The app asks the normal recognizer to **prefer offline**
+  recognition. This works without internet only if the English offline
+  speech pack is downloaded in the Google app. If not, recognition uses the
+  internet.
+- The app itself does not need the internet permission. The recognition
+  service makes its own connection.
+- The recognizer's error codes are mapped to `SpeechError`.
+- Needs the microphone permission (`RECORD_AUDIO`). It is a runtime
+  permission, so the app asks for it the first time.
+
+### Text-to-speech (`AndroidTextSpeaker`)
+
+- Uses `android.speech.tts.TextToSpeech` with an English voice.
+- `speak()` waits for the "utterance done" callback, so the ViewModel knows
+  when to open the microphone.
+- Speech speed comes from the settings (Phase 5).
+- Dialogue speakers get a slightly different pitch.
+
+### What the phone needs
+
+- The Google app (for speech recognition), with the English offline speech
+  pack for use without internet.
+- A text-to-speech engine with an English voice (normally "Speech Services
+  by Google").
+
+## Lesson content (`data.content`)
+
+- `AssetCourseRepository` lists `assets/courses/`, reads each `course.json`,
+  and loads a lesson file when the lesson is opened.
+- Parsing and validation are done by `LessonParser` and `LessonValidator`
+  in `:domain`, so a unit test can check every lesson file on any machine.
+- JSON library: kotlinx.serialization. The step `type` field selects the
+  step class.
+
+## Progress (`data.progress`, Phase 4)
+
+One Room table:
+
+| Column | Meaning |
+|---|---|
+| `courseId`, `lessonId` | Primary key. |
+| `status` | `IN_PROGRESS` or `COMPLETED`. No row = not started. |
+| `completedAt` | Time of the first completion. |
+
+Lock rule (calculated, not stored): the first lesson of a course is
+unlocked. Every other lesson unlocks when the lesson before it is completed.
+
+## Dependency injection
+
+Manual, no library. `AppContainer` is created once in `MicOnApp` and holds
+the single instances:
+
+```kotlin
+class AppContainer(context: Context) {
+    val textSpeaker: TextSpeaker = AndroidTextSpeaker(context)
+    val speechToText: SpeechToText = AndroidSpeechToText(context)
+    val answerChecker: AnswerChecker = KeywordAnswerChecker()
+    val courseRepository: CourseRepository = AssetCourseRepository(context.assets)
+    val progressRepository: ProgressRepository = RoomProgressRepository(...)
+}
+```
+
+Each ViewModel gets what it needs from the container through a small
+factory.
+
+## Technology
+
+As in the project brief: Kotlin, Jetpack Compose, Material 3, single
+activity, Navigation Compose, MVVM with ViewModel and StateFlow, Room,
+kotlinx.serialization, coroutines, manual dependency injection, minSdk 26.
+
+Exact versions are fixed in `gradle/libs.versions.toml` when the project is
+created (Phase 0). The dev server has JDK 21. On the build PC, Android
+Studio brings its own JDK.
+
+### Differences from the brief
+
+| Change | Why |
+|---|---|
+| Two Gradle modules (`:domain`, `:app`) instead of one | The dev server cannot build Android code. See "Two machines". |
+| `AnswerChecker` functions are `suspend` | So an AI service can replace it later without changing the UI. |
+| `LessonSession` class in `:domain` | The Continue rule and the attempt count can be unit-tested on the dev server. |
