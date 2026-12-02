@@ -59,14 +59,19 @@ use only APIs you are sure about, and put as much logic as possible in
 
 ## Commands
 
-The Gradle project is created in Phase 0. Until then these do not work.
+`domain/` is a complete Gradle build of its own (it has its own
+`settings.gradle.kts`). The root build includes it with `includeBuild`.
+Versions for both builds are in `gradle/libs.versions.toml`.
 
 Dev server (PowerShell; JDK 21 is in `%USERPROFILE%\.jdks`, `JAVA_HOME` is set
 for the user):
 
 ```powershell
-.\gradlew.bat -PdomainOnly :domain:test     # unit tests of the pure Kotlin module
+.\gradlew.bat -p domain test                # unit tests of the pure Kotlin module
 ```
+
+Never run Gradle from the root without `-p domain` here: the root build
+needs the Android plugin from Google and fails.
 
 Build PC:
 

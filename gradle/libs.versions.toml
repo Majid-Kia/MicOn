@@ -1,0 +1,21 @@
+# All versions in one place. Both builds (the root build and domain/) read this file.
+
+[versions]
+agp = "9.5.1"
+kotlin = "2.4.21"
+compileSdk = "37"
+minSdk = "26"
+targetSdk = "37"
+androidx-activity-compose = "1.13.0"
+androidx-compose-bom = "2026.11.01"
+
+[libraries]
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity-compose" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "androidx-compose-bom" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

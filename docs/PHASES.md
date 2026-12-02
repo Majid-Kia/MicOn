@@ -40,16 +40,16 @@ Tasks:
       with unit tests works there.
 - [x] Write `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/LESSON_FORMAT.md`,
       `docs/PHASES.md`.
-- [ ] You approve the plan.
-- [ ] Create the project skeleton: Gradle wrapper, version list, `.gitignore`,
+- [x] You approve the plan.
+- [x] Create the project skeleton: Gradle wrapper, version list, `.gitignore`,
       `:domain` with one small test, `:app` with one screen that shows "MicOn".
 - [ ] Set up the build PC and the phone (steps below).
 - [ ] Build the empty app and run it on the phone.
 
 Done when:
 
-- [ ] `gradlew -PdomainOnly :domain:test` passes on the dev server.
-- [ ] `gradlew installDebug` works on the build PC.
+- [x] `gradlew -p domain test` passes on the dev server.
+- [ ] The app builds on the build PC.
 - [ ] The app opens on the phone and shows "MicOn".
 
 ### Build PC and phone setup
@@ -72,8 +72,23 @@ On the phone (one time):
 Each build:
 
 1. `git pull`
-2. Press the green Run button in Android Studio, or run `gradlew installDebug`
-   in a terminal in the project folder.
+2. In Android Studio, choose your phone in the device list at the top and
+   press the green Run button. Android Studio builds the app, installs it,
+   and opens it on the phone.
+
+If Android Studio asks to download missing SDK parts or to accept licenses,
+say yes. Do not accept offers to "upgrade" the Gradle plugin or other
+versions; the versions in `gradle/libs.versions.toml` are chosen to work
+together.
+
+### Phase 0 test checklist (for you)
+
+- [ ] Gradle sync finishes without errors.
+- [ ] The app installs and opens on the phone.
+- [ ] The screen shows the word "MicOn" in the middle.
+
+If something fails: copy the full error text from the "Build" window at the
+bottom of Android Studio and paste it to Claude.
 
 ---
 

@@ -54,8 +54,12 @@ Why two modules instead of one:
 - The compiler guarantees that the answer checker is pure Kotlin. Android
   code cannot be imported there by mistake.
 
-On the dev server the build runs with `-PdomainOnly`, which leaves `:app`
-out of the build so that nothing from Google needs to be downloaded.
+`domain/` is a complete Gradle build of its own, with its own
+`settings.gradle.kts`. The root build includes it (`includeBuild("domain")`),
+and `:app` uses it under the name `com.micon:domain`. On the dev server only
+the domain build runs (`gradlew -p domain test`), so nothing from Google
+needs to be downloaded. Both builds read their versions from the same file,
+`gradle/libs.versions.toml`.
 
 ## Layers
 
