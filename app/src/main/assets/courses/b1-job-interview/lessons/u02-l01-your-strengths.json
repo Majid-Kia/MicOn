@@ -1,0 +1,128 @@
+{
+  "formatVersion": 1,
+  "id": "u02-l01-your-strengths",
+  "title": "Your strengths",
+  "summary": "Name a strength and give an example.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Talking about strengths",
+      "lines": [
+        { "speaker": "Interviewer", "text": "What are your strengths?" },
+        { "speaker": "Mia", "text": "I am organized, and I am good at working with people." },
+        { "speaker": "Interviewer", "text": "Can you give me an example?" },
+        { "speaker": "Mia", "text": "Yes. In my last job, I planned the weekly schedule for my team." },
+        { "speaker": "Interviewer", "text": "And how did that help?" },
+        { "speaker": "Mia", "text": "Everyone knew their tasks, so we finished our work on time." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "I am good at working with people."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "In my last job, I planned the weekly schedule."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "We finished our work on time."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Mia's strength",
+      "story": "Mia works in an office. She is very organized. Every Monday she plans the schedule for her team. Her team has five people. Last month they had a big project. Mia made a clear plan, and everyone knew their tasks. They finished the project two days early. Her manager was very happy.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Where does Mia work?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["office"] } ] },
+          "modelAnswers": ["She works in an office."]
+        },
+        {
+          "id": "q2",
+          "question": "What is Mia's strength?",
+          "check": { "keywordGroups": [ { "label": "her strength", "anyOf": ["organized", "organised", "plan*"] } ] },
+          "modelAnswers": ["She is very organized."]
+        },
+        {
+          "id": "q3",
+          "question": "When does she plan the schedule?",
+          "check": { "keywordGroups": [ { "label": "the day", "anyOf": ["monday", "mondays"] } ] },
+          "modelAnswers": ["She plans it every Monday."]
+        },
+        {
+          "id": "q4",
+          "question": "How many people are in her team?",
+          "check": { "keywordGroups": [ { "label": "the number", "anyOf": ["five"] } ] },
+          "modelAnswers": ["There are five people in her team."]
+        },
+        {
+          "id": "q5",
+          "question": "What did Mia make for the project?",
+          "check": { "keywordGroups": [ { "label": "what she made", "anyOf": ["plan"] } ] },
+          "modelAnswers": ["She made a clear plan."]
+        },
+        {
+          "id": "q6",
+          "question": "When did they finish the project?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["early", "two days"] } ] },
+          "modelAnswers": ["They finished it two days early."]
+        },
+        {
+          "id": "q7",
+          "question": "How did her manager feel?",
+          "check": { "keywordGroups": [ { "label": "the feeling", "anyOf": ["happy"] } ] },
+          "modelAnswers": ["Her manager was very happy."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "What are your strengths?",
+      "hint": "Name one or two strengths. Start with \"I am good at\" or \"I am\".",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a strength",
+            "anyOf": ["i am good at", "i am", "my strength*", "i can", "i work well", "i learn"]
+          }
+        ],
+        "minWords": 6
+      },
+      "modelAnswers": [
+        "I am organized, and I am good at working with people.",
+        "My strengths are teamwork and solving problems."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "Can you give me an example of your strength?",
+      "hint": "Talk about a real situation: where it was, what you did, and the result.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "the situation",
+            "anyOf": ["in my last job", "in my job", "in my team", "at work", "at school", "at university", "last year", "last month", "last week", "for example", "once", "when i"]
+          },
+          {
+            "label": "what you did",
+            "anyOf": ["i planned", "i helped", "i made", "i solved", "i organized", "i organised", "i finished", "i worked", "i learned", "i wrote", "i led", "i did", "i had", "i was", "i fixed", "i created", "i managed", "i found"]
+          }
+        ],
+        "minWords": 10
+      },
+      "modelAnswers": [
+        "In my last job, I planned the weekly schedule for my team, and we finished our work on time.",
+        "Last year at university, I organized a group project, and we got a good mark."
+      ]
+    }
+  ]
+}

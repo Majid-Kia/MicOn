@@ -10,7 +10,15 @@
       "id": "u01",
       "title": "Introducing yourself",
       "lessons": [
-        "u01-l01-tell-me-about-yourself"
+        "u01-l01-tell-me-about-yourself",
+        "u01-l02-your-experience"
+      ]
+    },
+    {
+      "id": "u02",
+      "title": "Strengths and weaknesses",
+      "lessons": [
+        "u02-l01-your-strengths"
       ]
     }
   ]

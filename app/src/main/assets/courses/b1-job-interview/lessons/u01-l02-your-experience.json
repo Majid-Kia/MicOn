@@ -1,0 +1,127 @@
+{
+  "formatVersion": 1,
+  "id": "u01-l02-your-experience",
+  "title": "Your experience",
+  "summary": "Say where you work, how long, and what you do.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Questions about your experience",
+      "lines": [
+        { "speaker": "Interviewer", "text": "Let's talk about your experience. Where do you work now?" },
+        { "speaker": "Omar", "text": "I work at a small hotel in the city centre. I am a receptionist." },
+        { "speaker": "Interviewer", "text": "How long have you worked there?" },
+        { "speaker": "Omar", "text": "I have worked there for two years." },
+        { "speaker": "Interviewer", "text": "What do you do every day?" },
+        { "speaker": "Omar", "text": "I welcome the guests, answer the phone, and solve small problems." },
+        { "speaker": "Interviewer", "text": "What have you learned in this job?" },
+        { "speaker": "Omar", "text": "I have learned to stay calm and to work in a team." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "I have worked there for two years."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "I answer the phone and welcome the guests."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "I have learned to work in a team."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Omar's job",
+      "story": "Omar is a receptionist at a small hotel. He has worked there for two years. Every morning he starts work at seven o'clock. He welcomes the guests and answers the phone. Sometimes a guest has a problem, and Omar helps to solve it. He likes his job, but the hotel has only twelve rooms. Omar wants to work in a bigger hotel, so he is looking for a new job.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is Omar's job?",
+          "check": { "keywordGroups": [ { "label": "his job", "anyOf": ["receptionist"] } ] },
+          "modelAnswers": ["He is a receptionist."]
+        },
+        {
+          "id": "q2",
+          "question": "Where does he work?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["hotel"] } ] },
+          "modelAnswers": ["He works at a small hotel."]
+        },
+        {
+          "id": "q3",
+          "question": "How long has he worked there?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["two years"] } ] },
+          "modelAnswers": ["He has worked there for two years."]
+        },
+        {
+          "id": "q4",
+          "question": "What time does he start work?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["seven"] } ] },
+          "modelAnswers": ["He starts work at seven o'clock."]
+        },
+        {
+          "id": "q5",
+          "question": "What does Omar do when a guest has a problem?",
+          "check": { "keywordGroups": [ { "label": "what he does", "anyOf": ["help*", "solve*"] } ] },
+          "modelAnswers": ["He helps to solve it."]
+        },
+        {
+          "id": "q6",
+          "question": "How many rooms does the hotel have?",
+          "check": { "keywordGroups": [ { "label": "the number", "anyOf": ["twelve"] } ] },
+          "modelAnswers": ["It has twelve rooms."]
+        },
+        {
+          "id": "q7",
+          "question": "Where does Omar want to work?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["bigger hotel", "big hotel", "larger hotel"] } ] },
+          "modelAnswers": ["He wants to work in a bigger hotel."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "Where do you work now, and what is your job?",
+      "hint": "Say the place and your job. If you do not work now, say what you study or what you did before.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "your work or studies",
+            "anyOf": ["i work", "i am working", "i worked", "my job", "i am a", "i am an", "i study", "i am studying", "student", "i do not work"]
+          }
+        ],
+        "minWords": 6
+      },
+      "modelAnswers": [
+        "I work at a small hotel, and I am a receptionist.",
+        "I am a student, and I study business at university."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "What do you do every day in your job?",
+      "hint": "Name two or three tasks.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a task",
+            "anyOf": ["answer*", "help*", "writ*", "talk*", "welcom*", "sell*", "mak*", "prepar*", "check*", "solv*", "teach*", "clean*", "driv*", "manag*", "call*", "serv*", "send*", "work*", "stud*", "learn*", "plan*", "organi*", "meet*", "read*", "cook*", "fix*", "build*", "design*", "test*", "deliver*"]
+          },
+          { "label": "more than one task", "anyOf": ["and", "also", "then"] }
+        ],
+        "minWords": 8
+      },
+      "modelAnswers": [
+        "I welcome the guests, answer the phone, and solve small problems.",
+        "Every day I write emails and talk to customers."
+      ]
+    }
+  ]
+}

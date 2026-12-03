@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.micon.app.AppContainer
 import com.micon.domain.checker.AnswerChecker
 import com.micon.domain.repo.CourseRepository
+import com.micon.domain.repo.ProgressRepository
 import com.micon.domain.session.LessonPlayer
 import com.micon.domain.session.PlayerState
 import com.micon.domain.speech.SpeechToText
@@ -31,11 +32,14 @@ sealed interface LessonUiState {
  * lesson are in the domain module; this class only starts and cancels the
  * player's actions and passes its state to the screen.
  *
- * Phase 2: always the first lesson of the first course. The home screen
- * with a lesson list comes in Phase 4.
+ * When the last step is done, the lesson is saved as completed. That
+ * unlocks the next lesson on the home screen.
  */
 class LessonViewModel(
+    private val courseId: String,
+    private val lessonId: String,
     private val courseRepository: CourseRepository,
+    private val progressRepository: ProgressRepository,
     private val textSpeaker: TextSpeaker,
     private val speechToText: SpeechToText,
     private val answerChecker: AnswerChecker,
@@ -95,14 +99,21 @@ class LessonViewModel(
             autoPlayedPosition = 0
             _state.value = LessonUiState.Loading
             try {
-                val course = courseRepository.courses().firstOrNull() ?: error("There is no course in the app.")
-                val lessonId = course.units.first().lessons.first()
-                val lesson = courseRepository.lesson(course.id, lessonId)
+                val course = courseRepository.courses().firstOrNull { it.id == courseId }
+                    ?: error("Course \"$courseId\" was not found.")
+                val lesson = courseRepository.lesson(courseId, lessonId)
 
                 val lessonPlayer = LessonPlayer(lesson, course.language, textSpeaker, speechToText, answerChecker)
                 player = lessonPlayer
                 autoPlay()
-                lessonPlayer.state.collect { _state.value = LessonUiState.Ready(lesson.title, it) }
+                var saved = false
+                lessonPlayer.state.collect { playerState ->
+                    if (playerState.session.finished && !saved) {
+                        saved = true
+                        progressRepository.markCompleted(courseId, lessonId)
+                    }
+                    _state.value = LessonUiState.Ready(lesson.title, playerState)
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -139,10 +150,17 @@ class LessonViewModel(
     }
 
     companion object {
-        fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
+        fun factory(
+            container: AppContainer,
+            courseId: String,
+            lessonId: String,
+        ): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 LessonViewModel(
+                    courseId,
+                    lessonId,
                     container.courseRepository,
+                    container.progressRepository,
                     container.textSpeaker,
                     container.speechToText,
                     container.answerChecker,

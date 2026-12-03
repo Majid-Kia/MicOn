@@ -27,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -43,8 +44,8 @@ import com.micon.domain.speech.SpeechError
 
 /** Plays one lesson: all four step types, feedback, Try again and Continue. */
 @Composable
-fun LessonScreen(container: AppContainer) {
-    val viewModel: LessonViewModel = viewModel(factory = LessonViewModel.factory(container))
+fun LessonScreen(container: AppContainer, courseId: String, lessonId: String, onClose: () -> Unit) {
+    val viewModel: LessonViewModel = viewModel(factory = LessonViewModel.factory(container, courseId, lessonId))
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
@@ -81,10 +82,11 @@ fun LessonScreen(container: AppContainer) {
                     onAllow = { permissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
                 )
                 current is LessonUiState.Loading -> Text("Loading the lesson…")
-                current is LessonUiState.Failed -> FailedPanel(current.message, onRetry = viewModel::restart)
+                current is LessonUiState.Failed ->
+                    FailedPanel(current.message, onRetry = viewModel::restart, onClose = onClose)
                 current is LessonUiState.Ready ->
                     if (current.player.session.finished) {
-                        FinishedPanel(current.lessonTitle, onRestart = viewModel::restart)
+                        FinishedPanel(current.lessonTitle, onRestart = viewModel::restart, onClose = onClose)
                     } else {
                         LessonContent(
                             lessonTitle = current.lessonTitle,
@@ -93,6 +95,7 @@ fun LessonScreen(container: AppContainer) {
                             onModelAnswer = viewModel::playModelAnswer,
                             onNext = viewModel::next,
                             onStop = viewModel::stop,
+                            onClose = onClose,
                         )
                     }
             }
@@ -108,14 +111,24 @@ private fun LessonContent(
     onModelAnswer: () -> Unit,
     onNext: () -> Unit,
     onStop: () -> Unit,
+    onClose: () -> Unit,
 ) {
     val session = player.session
     val item = session.item ?: return
     val busy = player.activity != PlayerActivity.IDLE
 
     Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(lessonTitle, style = MaterialTheme.typography.labelLarge)
-        Text("Step ${session.position} of ${session.total}", style = MaterialTheme.typography.bodySmall)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(lessonTitle, style = MaterialTheme.typography.labelLarge)
+                Text("Step ${session.position} of ${session.total}", style = MaterialTheme.typography.bodySmall)
+            }
+            TextButton(onClick = onClose) { Text("Close") }
+        }
         LinearProgressIndicator(
             progress = { (session.position - 1).toFloat() / session.total },
             modifier = Modifier.fillMaxWidth(),
@@ -282,21 +295,23 @@ private fun MicrophonePanel(denied: Boolean, onAllow: () -> Unit) {
 }
 
 @Composable
-private fun FinishedPanel(lessonTitle: String, onRestart: () -> Unit) {
+private fun FinishedPanel(lessonTitle: String, onRestart: () -> Unit, onClose: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("Lesson finished", style = MaterialTheme.typography.headlineMedium)
         Text(lessonTitle, style = MaterialTheme.typography.titleMedium)
-        Text("Well done. You answered every step out loud.")
-        Button(onClick = onRestart) { Text("Start again") }
+        Text("Well done. You answered every step out loud. Your progress is saved.")
+        Button(onClick = onClose) { Text("Back to the lessons") }
+        OutlinedButton(onClick = onRestart) { Text("Practise this lesson again") }
     }
 }
 
 @Composable
-private fun FailedPanel(message: String, onRetry: () -> Unit) {
+private fun FailedPanel(message: String, onRetry: () -> Unit, onClose: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("The lesson could not be loaded", style = MaterialTheme.typography.headlineSmall)
         Text(message, color = MaterialTheme.colorScheme.error)
         Button(onClick = onRetry) { Text("Try again") }
+        OutlinedButton(onClick = onClose) { Text("Back to the lessons") }
     }
 }
 
