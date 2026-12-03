@@ -1,0 +1,326 @@
+package com.micon.app.ui.lesson
+
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.micon.app.AppContainer
+import com.micon.domain.checker.CheckResult
+import com.micon.domain.session.LessonSession
+import com.micon.domain.session.PlayerActivity
+import com.micon.domain.session.PlayerState
+import com.micon.domain.session.SessionItem
+import com.micon.domain.speech.SpeechError
+
+/** Plays one lesson: all four step types, feedback, Try again and Continue. */
+@Composable
+fun LessonScreen(container: AppContainer) {
+    val viewModel: LessonViewModel = viewModel(factory = LessonViewModel.factory(container))
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    var microphoneGranted by remember {
+        mutableStateOf(
+            context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED,
+        )
+    }
+    var microphoneDenied by remember { mutableStateOf(false) }
+
+    // Shows Android's "Allow MicOn to record audio?" dialog and gets the answer.
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        microphoneGranted = granted
+        microphoneDenied = !granted
+    }
+
+    LaunchedEffect(microphoneGranted) {
+        if (microphoneGranted) viewModel.onMicrophoneAllowed()
+    }
+
+    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(horizontal = 20.dp, vertical = 16.dp),
+        ) {
+            val current = state
+            when {
+                !microphoneGranted -> MicrophonePanel(
+                    denied = microphoneDenied,
+                    onAllow = { permissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
+                )
+                current is LessonUiState.Loading -> Text("Loading the lesson…")
+                current is LessonUiState.Failed -> FailedPanel(current.message, onRetry = viewModel::restart)
+                current is LessonUiState.Ready ->
+                    if (current.player.session.finished) {
+                        FinishedPanel(current.lessonTitle, onRestart = viewModel::restart)
+                    } else {
+                        LessonContent(
+                            lessonTitle = current.lessonTitle,
+                            player = current.player,
+                            onPlay = viewModel::play,
+                            onModelAnswer = viewModel::playModelAnswer,
+                            onNext = viewModel::next,
+                            onStop = viewModel::stop,
+                        )
+                    }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LessonContent(
+    lessonTitle: String,
+    player: PlayerState,
+    onPlay: () -> Unit,
+    onModelAnswer: () -> Unit,
+    onNext: () -> Unit,
+    onStop: () -> Unit,
+) {
+    val session = player.session
+    val item = session.item ?: return
+    val busy = player.activity != PlayerActivity.IDLE
+
+    Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(lessonTitle, style = MaterialTheme.typography.labelLarge)
+        Text("Step ${session.position} of ${session.total}", style = MaterialTheme.typography.bodySmall)
+        LinearProgressIndicator(
+            progress = { (session.position - 1).toFloat() / session.total },
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            ItemContent(item, player.speakingLine)
+
+            val status = statusText(player.activity)
+            if (status != null) {
+                Text(status, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            }
+            if (player.partial.isNotEmpty()) {
+                Text(player.partial, style = MaterialTheme.typography.bodyLarge)
+            }
+
+            if (player.speakFailed) {
+                Text(
+                    "The text could not be spoken. Check that the phone has a text-to-speech " +
+                        "engine with an English voice (Settings > search for \"Text-to-speech\").",
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
+
+            player.speechError?.let { error ->
+                Text(errorText(error), color = MaterialTheme.colorScheme.error)
+                player.errorDetail?.let { Text("Details: $it", style = MaterialTheme.typography.bodySmall) }
+            }
+
+            val result = session.lastResult
+            val showFeedback = player.activity == PlayerActivity.IDLE || player.activity == PlayerActivity.PLAYING_ANSWER
+            if (result != null && showFeedback) {
+                FeedbackCard(
+                    item = item,
+                    result = result,
+                    attempts = session.attempts,
+                    onModelAnswer = onModelAnswer,
+                    modelAnswerEnabled = !busy,
+                )
+            }
+        }
+
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (busy) {
+                OutlinedButton(onClick = onStop) { Text("Stop") }
+            } else {
+                OutlinedButton(onClick = onPlay) { Text(playLabel(item, session.attempts, player.speechError)) }
+            }
+            Button(onClick = onNext, enabled = session.canContinue, modifier = Modifier.weight(1f)) {
+                Text("Continue")
+            }
+        }
+    }
+}
+
+/** The text of the current step. */
+@Composable
+private fun ItemContent(item: SessionItem, speakingLine: Int?) {
+    when (item) {
+        is SessionItem.Listen -> {
+            Instruction("Listen to the dialogue.")
+            item.step.title?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
+            item.step.lines.forEachIndexed { index, line ->
+                val speaking = index == speakingLine
+                Text(
+                    text = "${line.speaker}: ${line.text}",
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = if (speaking) FontWeight.Bold else FontWeight.Normal,
+                    color = if (speaking) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
+        is SessionItem.Story -> {
+            Instruction("Listen to the story. Questions come next.")
+            item.step.title?.let { Text(it, style = MaterialTheme.typography.titleMedium) }
+            Text(item.step.story, style = MaterialTheme.typography.bodyLarge)
+        }
+        is SessionItem.Repeat -> {
+            Instruction("Listen and repeat.")
+            Text(item.step.text, style = MaterialTheme.typography.headlineSmall)
+        }
+        is SessionItem.Question -> {
+            Instruction(
+                if (item.story != null) "Answer the question about the story." else "Answer in your own words.",
+            )
+            Text(item.question.question, style = MaterialTheme.typography.headlineSmall)
+            item.question.hint?.let { Text("Hint: $it", style = MaterialTheme.typography.bodyMedium) }
+        }
+    }
+}
+
+@Composable
+private fun Instruction(text: String) {
+    Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
+}
+
+/** What was good, what was missing, and the model answer. */
+@Composable
+private fun FeedbackCard(
+    item: SessionItem,
+    result: CheckResult,
+    attempts: Int,
+    onModelAnswer: () -> Unit,
+    modelAnswerEnabled: Boolean,
+) {
+    val isRepeat = item is SessionItem.Repeat
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (result.passed) {
+                Text("Correct!", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            } else {
+                Text("Not yet.", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.error)
+                Text(
+                    if (attempts >= LessonSession.MAX_ATTEMPTS) {
+                        "Attempt $attempts. You can continue now, or try again."
+                    } else {
+                        "Attempt $attempts of ${LessonSession.MAX_ATTEMPTS}. Try again."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+
+            Text("You said:", style = MaterialTheme.typography.labelLarge)
+            Text(result.transcript, style = MaterialTheme.typography.bodyLarge)
+
+            if (result.good.isNotEmpty()) {
+                Text("Good: ${result.good.joinToString(", ")}")
+            }
+            if (result.missing.isNotEmpty()) {
+                val label = if (isRepeat) "Missing words" else "Missing"
+                Text("$label: ${result.missing.joinToString(", ")}")
+            }
+            if (result.tooShort) {
+                Text("Your answer is too short. Try to say more.")
+            }
+
+            Text(if (isRepeat) "The sentence:" else "Model answer:", style = MaterialTheme.typography.labelLarge)
+            Text(result.modelAnswer, style = MaterialTheme.typography.bodyLarge)
+            TextButton(onClick = onModelAnswer, enabled = modelAnswerEnabled) { Text("Hear it") }
+        }
+    }
+}
+
+@Composable
+private fun MicrophonePanel(denied: Boolean, onAllow: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("MicOn needs the microphone", style = MaterialTheme.typography.headlineSmall)
+        Text("In every lesson you answer by voice. The app listens only while a step says \"Speak now\".")
+        if (denied) {
+            Text(
+                "The microphone was not allowed. Tap the button again. If no dialog appears, " +
+                    "allow it in Settings > Apps > MicOn > Permissions, then come back.",
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        Button(onClick = onAllow) { Text("Allow microphone") }
+    }
+}
+
+@Composable
+private fun FinishedPanel(lessonTitle: String, onRestart: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("Lesson finished", style = MaterialTheme.typography.headlineMedium)
+        Text(lessonTitle, style = MaterialTheme.typography.titleMedium)
+        Text("Well done. You answered every step out loud.")
+        Button(onClick = onRestart) { Text("Start again") }
+    }
+}
+
+@Composable
+private fun FailedPanel(message: String, onRetry: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("The lesson could not be loaded", style = MaterialTheme.typography.headlineSmall)
+        Text(message, color = MaterialTheme.colorScheme.error)
+        Button(onClick = onRetry) { Text("Try again") }
+    }
+}
+
+private fun statusText(activity: PlayerActivity): String? = when (activity) {
+    PlayerActivity.IDLE -> null
+    PlayerActivity.SPEAKING -> "Listen…"
+    PlayerActivity.OPENING_MIC -> "Opening the microphone…"
+    PlayerActivity.LISTENING -> "Speak now."
+    PlayerActivity.CHECKING -> "Checking…"
+    PlayerActivity.PLAYING_ANSWER -> "Listen to the answer…"
+}
+
+private fun playLabel(item: SessionItem, attempts: Int, error: SpeechError?): String = when {
+    !item.needsSpeech -> "Play again"
+    attempts == 0 && error == null -> "Start"
+    else -> "Try again"
+}
+
+private fun errorText(error: SpeechError): String = when (error) {
+    SpeechError.NOTHING_HEARD -> "I did not hear anything. Try again and speak after the beep."
+    SpeechError.NO_PERMISSION ->
+        "MicOn may not use the microphone. Allow it in Settings > Apps > MicOn > Permissions."
+    SpeechError.NO_NETWORK -> "Speech recognition needs the internet right now, and there is no connection."
+    SpeechError.UNAVAILABLE -> "This phone has no speech recognition service. Install or turn on the Google app."
+    SpeechError.BUSY -> "The speech recognizer is busy. Wait a moment and try again."
+    SpeechError.OTHER -> "Speech recognition failed. Try again."
+}
