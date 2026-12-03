@@ -218,15 +218,18 @@ Done when:
 
 ## Phase 5 — Polish
 
-Status: not started
+Status: **built on GitHub (version 0.6); waiting for the test on the phone**
 
 Tasks:
 
-- [ ] Settings screen: speech speed, saved between app starts.
-- [ ] Clear messages and a way forward for: no microphone permission, no
+- [x] Settings screen: speech speed (very slow, slow, normal, fast), saved
+      between app starts. Opened with "Settings" at the top of the home
+      screen. "Test the voice" speaks one sentence.
+- [x] Clear messages and a way forward for: no microphone permission, no
       network, nothing heard, no speech recognizer on the phone, no English
-      voice.
-- [ ] Fixes from your daily use.
+      voice. Each one is a card with the next step; three of them have a
+      button that opens the right screen of the phone's Settings.
+- [ ] Fixes from your daily use. (No problems reported yet.)
 
 Done when:
 

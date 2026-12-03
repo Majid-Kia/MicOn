@@ -92,7 +92,8 @@ needs to be downloaded. Both builds read their versions from the same file,
 | `checker` | `AnswerChecker`, `KeywordAnswerChecker`, `TextNormalizer`, `CheckResult` | Check a transcript. |
 | `speech` | `SpeechToText`, `TextSpeaker`, `SpeechEvent`, `SpeechError` | Interfaces for the speech services. |
 | `session` | `LessonSession`, `SessionItem`, `SessionState`, `LessonPlayer`, `PlayerState` | `LessonSession`: the rules of one lesson run (current item, attempt count, when Continue unlocks). `LessonPlayer`: runs a lesson with the three interfaces (speak, listen, check). |
-| `repo` | `CourseRepository`, `ProgressRepository` | Interfaces for loading lessons and saving progress. |
+| `repo` | `CourseRepository`, `ProgressRepository`, `SettingsRepository` | Interfaces for loading lessons, saving progress, and saving settings. |
+| `settings` | `SpeechSpeed` | The speech speeds the user can choose (very slow, slow, normal, fast). |
 | `progress` | `CourseProgress`, `CourseOverview`, `LessonStatus` | The lock rule, and the course list as the home screen shows it. |
 
 A `SessionItem` is one screen of a lesson. Listen, Repeat and Answer steps
@@ -107,10 +108,12 @@ first, then one item for each question.
 | `ui.navigation` | `AppNavHost`, routes | Navigation Compose. |
 | `ui.home` | `HomeScreen`, `HomeViewModel` | Courses, units, lessons, and their status (locked, open, completed). |
 | `ui.lesson` | `LessonScreen`, `LessonViewModel` | The lesson screen. Shows the state of the `LessonPlayer`. |
-| `ui.settings` | `SettingsScreen`, `SettingsViewModel` | Speech speed (Phase 5). |
+| `ui.settings` | `SettingsScreen`, `SettingsViewModel` | Speech speed, and a button to test the voice. |
+| `ui.common` | `ProblemCard`, `VoiceProblemCard`, `openAppSettings` and similar | Cards for speech problems, and buttons that open the phone's Settings app. |
 | `ui.theme` | Material 3 theme | Colors and type. |
 | `data.content` | `AssetCourseRepository` | Reads `assets/courses/` and calls `LessonParser`. |
 | `data.progress` | `AppDatabase`, `LessonProgressEntity`, `LessonProgressDao`, `RoomProgressRepository` | Saved progress in Room. |
+| `data.settings` | `PrefsSettingsRepository` | Saved settings in SharedPreferences. |
 | `data.speech` | `AndroidSpeechToText`, `AndroidTextSpeaker` | The built-in Android speech services. |
 
 ## The three replaceable interfaces
@@ -254,8 +257,28 @@ The test phone has **Android 10** (API 29). This decides what is possible.
 - Uses `android.speech.tts.TextToSpeech` with an English voice.
 - `speak()` waits for the "utterance done" callback, so the ViewModel knows
   when to open the microphone.
-- Speech speed comes from the settings (Phase 5).
+- Speech speed comes from the settings. `LessonPlayer` reads it before
+  every sentence, so a change is used at once.
 - Dialogue speakers get a slightly different pitch.
+- If the engine does not start or has no English voice, `speak()` returns
+  false and the engine is closed. The next `speak()` starts a new one, so
+  the app can speak again after the user has fixed the phone's settings.
+
+### When speech does not work
+
+The phone has no log we can read, so every problem is shown on the screen
+as a card (`ProblemCard`): what happened, what to do, and sometimes a
+button that opens the right screen of the phone's Settings app.
+
+| Problem | What the card offers |
+|---|---|
+| Microphone not allowed | Button: the app's page in Settings (Permissions). The permission is checked again when the app comes back to the front. |
+| No internet (`NO_NETWORK`) | Turn on Wi-Fi or mobile data; how to download offline recognition. |
+| Nothing heard (`NOTHING_HEARD`) | Try again. It does not count as an attempt. |
+| No speech recognizer (`UNAVAILABLE`) | Button: the Google app's page in Settings. |
+| App cannot speak (no engine or no English voice) | Button: the phone's text-to-speech settings. The text stays on the screen, so the lesson can go on. |
+
+A recognizer problem is never an attempt, so it never unlocks Continue.
 
 ### What the phone needs
 
@@ -293,10 +316,17 @@ across all units.
 The home screen watches the table. When a lesson is completed, the list
 updates by itself.
 
+## Settings (`data.settings`)
+
+One setting: the speech speed. It is stored with SharedPreferences,
+Android's built-in storage for a few small values (a small file in the
+app's private folder). It is kept when the app is closed or updated.
+
 ## Navigation (`ui.navigation`)
 
-Two routes: `home` and `lesson/{courseId}/{lessonId}`. The phone's Back
-button and the Close button return from a lesson to the home screen.
+Three routes: `home`, `lesson/{courseId}/{lessonId}` and `settings`. The
+phone's Back button returns to the home screen, and so do the Close button
+of a lesson and the Back button of the settings.
 Leaving a lesson stops the speech and closes the microphone. A lesson that
 is left before its end is not saved; it starts from step 1 next time.
 
@@ -312,6 +342,7 @@ class AppContainer(context: Context) {
     val answerChecker: AnswerChecker = KeywordAnswerChecker()
     val courseRepository: CourseRepository = AssetCourseRepository(context.assets)
     val progressRepository: ProgressRepository = RoomProgressRepository(...)
+    val settingsRepository: SettingsRepository = PrefsSettingsRepository(context)
 }
 ```
 
@@ -334,3 +365,4 @@ created (Phase 0). The dev server and the GitHub build both use JDK 21.
 | Two Gradle modules (`:domain`, `:app`) instead of one | The dev server cannot build Android code. See "Two machines". |
 | `AnswerChecker` functions are `suspend` | So an AI service can replace it later without changing the UI. |
 | `LessonSession` class in `:domain` | The Continue rule and the attempt count can be unit-tested on the dev server. |
+| Settings are in SharedPreferences, not in Room | It is one small value. A new Room table would need a database migration, and a mistake there would crash the app on a phone where we cannot read logs. SharedPreferences is part of Android, so no new library. |
