@@ -7,21 +7,25 @@ phone, and a short test checklist.
 
 1. Claude writes the code on the dev server, runs the `:domain` unit tests
    there, commits, and pushes.
-2. You pull on the build PC, build, and install the app on the phone.
-3. You go through the phase's test checklist.
-4. If the build fails or something is wrong, paste the error text or
-   describe what happened. Claude fixes it and pushes again.
-5. When the checklist is done, the phase is marked finished here.
+2. GitHub builds the app (about 5 to 10 minutes) and puts `MicOn.apk` on the
+   repository's Releases page.
+3. You download `MicOn.apk` on the phone and install it (steps below).
+4. You go through the phase's test checklist.
+5. If something is wrong, describe what happened or send a screenshot.
+   Claude fixes it and pushes again.
+6. When the checklist is done, the phase is marked finished here.
 
 The dev server cannot compile the Android part (see
 [ARCHITECTURE.md](ARCHITECTURE.md), "Two machines"). So the first build of
-new Android code happens on the build PC, and small build errors are normal.
+new Android code happens on GitHub, and small build errors are normal. A
+failed build does not replace the last working APK.
 
 ## Decisions so far
 
 | Question | Decision |
 |---|---|
-| Where is the app built? | On a second PC. Code is pushed from the dev server and pulled there. |
+| Where is the app built? | On GitHub (GitHub Actions), after every push. No Android Studio on any PC. |
+| How does it get to the phone? | Download `MicOn.apk` from the Releases page in the phone's browser. |
 | Test phone | Android 10. No separate on-device recognizer; the app asks for offline recognition and falls back to the internet. |
 | When does Continue unlock? | When the answer passes, or after 3 failed attempts. |
 | Tools on the dev server | JDK 21 only. The Android SDK cannot be downloaded there. |
@@ -43,52 +47,46 @@ Tasks:
 - [x] You approve the plan.
 - [x] Create the project skeleton: Gradle wrapper, version list, `.gitignore`,
       `:domain` with one small test, `:app` with one screen that shows "MicOn".
-- [ ] Set up the build PC and the phone (steps below).
-- [ ] Build the empty app and run it on the phone.
+- [x] Set up the build on GitHub (`.github/workflows/build.yml`).
+- [ ] The build on GitHub succeeds.
+- [ ] Install the empty app on the phone.
 
 Done when:
 
 - [x] `gradlew -p domain test` passes on the dev server.
-- [ ] The app builds on the build PC.
+- [ ] The build on GitHub is green and `MicOn.apk` is on the Releases page.
 - [ ] The app opens on the phone and shows "MicOn".
 
-### Build PC and phone setup
+### Installing the app on the phone
 
-On the build PC (one time):
+One time:
 
-1. Install Android Studio from developer.android.com/studio. Accept the
-   default options. It brings the JDK, the Android SDK and adb.
-2. Install Git and clone the repository.
-3. Open the project folder in Android Studio and wait for "Gradle sync" to
-   finish. The first time it downloads a lot.
+1. Open the Chrome browser on the phone and sign in to github.com with the
+   account that owns the repository. (The repository is private, so the
+   download only works when you are signed in.)
 
-On the phone (one time):
+Every new build:
 
-1. Settings > About phone > tap "Build number" 7 times. This turns on
-   "Developer options".
-2. Settings > Developer options > turn on "USB debugging".
-3. Connect the phone by USB and tap "Allow" in the dialog on the phone.
+1. In Chrome on the phone, open
+   `https://github.com/Majid-Kia/MicOn/releases`.
+2. Under "Latest build", check that the text says "Build OK" and shows a
+   new time. Then tap `MicOn.apk` to download it.
+3. Open the downloaded file. The first time, Android asks if Chrome may
+   install apps: tap "Settings", turn on "Allow from this source", and go
+   back.
+4. Tap "Install" (or "Update"). If Google Play Protect shows a warning, tap
+   "Install anyway". The app is not from the Play Store, so this is normal.
 
-Each build:
-
-1. `git pull`
-2. In Android Studio, choose your phone in the device list at the top and
-   press the green Run button. Android Studio builds the app, installs it,
-   and opens it on the phone.
-
-If Android Studio asks to download missing SDK parts or to accept licenses,
-say yes. Do not accept offers to "upgrade" the Gradle plugin or other
-versions; the versions in `gradle/libs.versions.toml` are chosen to work
-together.
+To see if a build is still running, open the "Actions" tab of the
+repository. A yellow circle means it is running, a green check means it is
+finished, a red cross means it failed.
 
 ### Phase 0 test checklist (for you)
 
-- [ ] Gradle sync finishes without errors.
+- [ ] The Releases page shows "Build OK" and a file `MicOn.apk`.
 - [ ] The app installs and opens on the phone.
 - [ ] The screen shows the word "MicOn" in the middle.
 
-If something fails: copy the full error text from the "Build" window at the
-bottom of Android Studio and paste it to Claude.
 
 ---
 
@@ -125,7 +123,7 @@ Done when (test on the phone):
 
 Status: **domain part done (70 unit tests); the Android part is not started**
 
-The domain part was written early, while the build PC was not ready. It
+The domain part was written early, before the first Android build. It
 needs no phone and is fully tested on the dev server.
 
 Load a lesson from JSON. All four step types, answer checking, feedback,

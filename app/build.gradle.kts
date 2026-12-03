@@ -18,6 +18,18 @@ android {
         versionName = "0.1"
     }
 
+    // Every build is signed with the same key (debug.keystore in the project
+    // root). Android only installs an update over an existing app when the
+    // key is the same. This is a test key, not a secret.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = rootProject.file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     kotlin {
         compilerOptions {
             jvmTarget = JvmTarget.fromTarget("17")

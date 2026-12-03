@@ -26,12 +26,16 @@ feedback.
 
 The code is written on one machine and built on another.
 
-| | Dev server (where the code is written) | Build PC (where the phone is) |
+| | Dev server (where the code is written) | GitHub Actions (GitHub's build servers) |
 |---|---|---|
 | Can reach Google's servers | **No** (blocked by the network) | Yes |
-| Android SDK | Cannot be installed | Installed with Android Studio |
+| Android SDK | Cannot be installed | Already installed |
 | Builds | Only the `:domain` module | Everything |
-| Runs | Unit tests of `:domain` | The app on the phone |
+| Result | Unit tests of `:domain` | `MicOn.apk` on the Releases page |
+
+Every push to `main` starts a build on GitHub
+(`.github/workflows/build.yml`). The phone downloads the APK from the
+repository's Releases page. No PC needs Android Studio.
 
 The Android SDK and all Android libraries are downloaded from Google's
 servers, so the Android part cannot be compiled on the dev server. This is
@@ -42,7 +46,7 @@ the main reason for the two modules below.
 ```
 MicOn/
   domain/   pure Kotlin. No Android code. Builds and tests on any machine.
-  app/      the Android app. Builds only on the build PC.
+  app/      the Android app. Builds only on GitHub.
 ```
 
 `:app` depends on `:domain`. `:domain` depends on nothing in Android.
@@ -292,8 +296,7 @@ activity, Navigation Compose, MVVM with ViewModel and StateFlow, Room,
 kotlinx.serialization, coroutines, manual dependency injection, minSdk 26.
 
 Exact versions are fixed in `gradle/libs.versions.toml` when the project is
-created (Phase 0). The dev server has JDK 21. On the build PC, Android
-Studio brings its own JDK.
+created (Phase 0). The dev server and the GitHub build both use JDK 21.
 
 ### Differences from the brief
 

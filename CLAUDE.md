@@ -11,16 +11,25 @@ personal test build for the owner's phone (Android 10). No Play Store.
 - [docs/LESSON_FORMAT.md](docs/LESSON_FORMAT.md) — the lesson JSON format.
 - [docs/PHASES.md](docs/PHASES.md) — phases, tasks, "done when" checklists, current status.
 
-## Two machines (important)
+## Where things are built (important)
 
 - **Dev server (this machine):** code is written here. Google's servers
   (`dl.google.com`, `maven.google.com`) are blocked by the network, so the
   Android SDK and Android libraries cannot be downloaded. Only the pure
   Kotlin `:domain` module builds here. Do not try to build `:app` here and
   do not look for mirrors or other ways around the block.
-- **Build PC:** the owner pulls the repository there, builds with Android
-  Studio, and tests on the phone. Build errors and test results come back
-  as pasted text.
+- **GitHub Actions:** every push to `main` runs
+  `.github/workflows/build.yml`. It runs the unit tests, builds the APK,
+  and publishes `MicOn.apk` and `build.log` on the repository's Releases
+  page (release `latest`). If the build fails, only `build.log` is updated.
+- **The phone:** the owner downloads `MicOn.apk` from the Releases page in
+  the phone's browser and installs it. There is no Android Studio and no
+  USB connection, so there are no live logs from the phone: errors must be
+  shown on the screen.
+- The repository is private. Reading the build result from here needs
+  GitHub authentication; ask the owner before using stored credentials.
+- All builds are signed with `debug.keystore` (a test key in the repo, not
+  a secret), so a new APK installs over the old one and keeps its data.
 
 Because `:app` cannot be compiled here: write Android code in small steps,
 use only APIs you are sure about, and put as much logic as possible in
@@ -54,7 +63,7 @@ use only APIs you are sure about, and put as much logic as possible in
 - One phase at a time. Wait for approval before starting the next phase.
 - Each phase ends with an app that builds and runs on the phone, plus a
   short test checklist for the owner.
-- Commit after each working step and push, so the build PC can pull.
+- Commit after each working step and push. A push starts a build on GitHub.
 - Update `docs/PHASES.md` when a task or a phase is finished.
 
 ## Commands
@@ -73,12 +82,8 @@ for the user):
 Never run Gradle from the root without `-p domain` here: the root build
 needs the Android plugin from Google and fails.
 
-Build PC:
+GitHub Actions runs this (it also works on any PC that has the Android SDK):
 
-```powershell
-.\gradlew.bat :domain:test                  # unit tests
-.\gradlew.bat assembleDebug                 # build the APK (app\build\outputs\apk\debug\)
-.\gradlew.bat installDebug                  # build and install on the connected phone
-adb devices                                 # check that the phone is connected
-adb logcat -s MicOn                         # read the app's log from the phone
+```bash
+./gradlew :domain:test assembleDebug        # unit tests, then the APK (app/build/outputs/apk/debug/)
 ```
