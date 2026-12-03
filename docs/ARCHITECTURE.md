@@ -91,7 +91,7 @@ needs to be downloaded. Both builds read their versions from the same file,
 | `content` | `LessonParser`, `LessonValidator` | Turn JSON text into models. Check the rules of the lesson format. |
 | `checker` | `AnswerChecker`, `KeywordAnswerChecker`, `TextNormalizer`, `CheckResult` | Check a transcript. |
 | `speech` | `SpeechToText`, `TextSpeaker`, `SpeechEvent`, `SpeechError` | Interfaces for the speech services. |
-| `session` | `LessonSession`, `SessionItem`, `SessionState` | The rules of one lesson run: current item, attempt count, when Continue unlocks. |
+| `session` | `LessonSession`, `SessionItem`, `SessionState`, `LessonPlayer`, `PlayerState` | `LessonSession`: the rules of one lesson run (current item, attempt count, when Continue unlocks). `LessonPlayer`: runs a lesson with the three interfaces (speak, listen, check). |
 | `repo` | `CourseRepository`, `ProgressRepository` (Phase 4) | Interfaces for loading lessons and saving progress. |
 
 A `SessionItem` is one screen of a lesson. Listen, Repeat and Answer steps
@@ -105,7 +105,7 @@ first, then one item for each question.
 | (root) | `MainActivity`, `MicOnApp` (Application), `AppContainer` | App start and manual dependency injection. |
 | `ui.navigation` | `AppNavHost`, routes | Navigation Compose. |
 | `ui.home` | `HomeScreen`, `HomeViewModel` | Courses, units, lessons, locks (Phase 4). |
-| `ui.lesson` | `LessonScreen`, `LessonViewModel`, one composable per step type | The core loop. |
+| `ui.lesson` | `LessonScreen`, `LessonViewModel` | The lesson screen. Shows the state of the `LessonPlayer`. |
 | `ui.settings` | `SettingsScreen`, `SettingsViewModel` | Speech speed (Phase 5). |
 | `ui.theme` | Material 3 theme | Colors and type. |
 | `data.content` | `AssetCourseRepository` | Reads `assets/courses/` and calls `LessonParser`. |
@@ -165,14 +165,21 @@ Notes:
 ## Data flow of one speaking step
 
 ```
-LessonScreen  <--- StateFlow<LessonUiState> ---  LessonViewModel
-     |  user taps                                   |      |       |
-     +--------------------------------------------->|      |       |
-                                        TextSpeaker-+      |       +-LessonSession
-                                        SpeechToText-------+         AnswerChecker
+LessonScreen  <-- StateFlow<LessonUiState> --  LessonViewModel
+     |  user taps                                   |
+     +--------------------------------------------->|  starts / cancels
+                                                    v
+                                               LessonPlayer  (domain)
+                                                |    |    |    |
+                                      TextSpeaker    |    |    LessonSession
+                                          SpeechToText    AnswerChecker
 ```
 
-1. `LessonViewModel` asks `LessonSession` for the current step.
+`LessonPlayer` (in `:domain`) does the work of one step. It is unit-tested
+with fake speech services. `LessonViewModel` only starts and cancels the
+player's actions and passes the player's state to the screen.
+
+1. `LessonPlayer.play()` takes the current item from `LessonSession`.
 2. It calls `TextSpeaker.speak(question)`. The screen shows the text.
 3. When the speech is finished, it calls `SpeechToText.listen()`. The
    microphone opens only now, so the app does not record its own voice.
@@ -183,15 +190,20 @@ LessonScreen  <--- StateFlow<LessonUiState> ---  LessonViewModel
    and decides if Continue is unlocked.
 7. The screen shows the feedback: transcript, good, missing, model answer
    (text and a button to hear it).
-8. The user taps "Try again" (back to 3) or "Continue" (next step).
+8. The user taps "Try again" (back to 2) or "Continue" (next step).
 
-`LessonUiState` for a speaking step moves through these phases:
+`PlayerState.activity` for a speaking step moves through these values:
 
 ```
-Speaking -> Listening -> Checking -> Feedback --Try again--> Listening
-                                        |
-                                        +--Continue (if unlocked)--> next step
+SPEAKING -> OPENING_MIC -> LISTENING -> CHECKING -> IDLE (feedback is shown)
+                                                      |
+                              Try again: back to SPEAKING
+                              Continue (if unlocked): next step
 ```
+
+When the user taps a button while something is running, the ViewModel
+cancels the running action and waits until it has ended before it starts
+the next one. So the app never speaks and listens at the same time.
 
 ### The Continue rule
 

@@ -87,7 +87,7 @@ finished, a red cross means it failed.
 
 ## Phase 1 — Speaking prototype
 
-Status: **built on GitHub (version 0.2); waiting for the test on the phone**
+Status: **finished** (3 December 2026)
 
 One hard-coded question. The app speaks, listens, and shows the transcript.
 
@@ -103,12 +103,12 @@ Tasks:
 
 Done when (test on the phone):
 
-- [ ] The app speaks the question and shows its text.
-- [ ] The microphone opens after the question is finished, not before.
-- [ ] The first time, Android asks for the microphone permission.
-- [ ] What you say appears as text.
-- [ ] If you deny the permission, the app shows a message and does not crash.
-- [ ] If you say nothing, the app shows a message and you can try again.
+- [x] The app speaks the question and shows its text.
+- [x] The microphone opens after the question is finished, not before.
+- [x] The first time, Android asks for the microphone permission.
+- [x] What you say appears as text.
+- [x] If you deny the permission, the app shows a message and does not crash.
+- [x] If you say nothing, the app shows a message and you can try again.
 - [ ] Test once in airplane mode and note the result. This tells us if
       offline recognition works on your phone.
 
@@ -116,10 +116,10 @@ Done when (test on the phone):
 
 ## Phase 2 — Lesson engine
 
-Status: **domain part done (70 unit tests); the Android part is not started**
+Status: **built on GitHub (version 0.3); waiting for the test on the phone**
 
-The domain part was written early, before the first Android build. It
-needs no phone and is fully tested on the dev server.
+The step-by-step flow is in `LessonPlayer` in the domain module. It
+is tested on the dev server with fake speech services (81 unit tests).
 
 Load a lesson from JSON. All four step types, answer checking, feedback,
 retry.
@@ -131,14 +131,14 @@ Tasks:
 - [x] `LessonSession` (step order, attempts, Continue rule), with unit tests.
 - [x] The example lesson from [LESSON_FORMAT.md](LESSON_FORMAT.md) in the
       assets, and a unit test that validates every lesson file.
-- [ ] `AssetCourseRepository`.
-- [ ] Lesson screen for Listen, Repeat, Answer, Mini-story.
-- [ ] Feedback: transcript, good, missing, model answer as text and audio.
-- [ ] Try again / Continue, and a "lesson finished" screen.
+- [x] `AssetCourseRepository`.
+- [x] Lesson screen for Listen, Repeat, Answer, Mini-story.
+- [x] Feedback: transcript, good, missing, model answer as text and audio.
+- [x] Try again / Continue, and a "lesson finished" screen.
 
 Done when:
 
-- [ ] All `:domain` unit tests pass on the dev server.
+- [x] All `:domain` unit tests pass on the dev server.
 - [ ] You can play the example lesson from the first step to the last.
 - [ ] Listen: the dialogue plays, and you can replay it.
 - [ ] Repeat: a correct repeat passes; a wrong sentence fails and shows the
