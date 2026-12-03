@@ -92,7 +92,8 @@ needs to be downloaded. Both builds read their versions from the same file,
 | `checker` | `AnswerChecker`, `KeywordAnswerChecker`, `TextNormalizer`, `CheckResult` | Check a transcript. |
 | `speech` | `SpeechToText`, `TextSpeaker`, `SpeechEvent`, `SpeechError` | Interfaces for the speech services. |
 | `session` | `LessonSession`, `SessionItem`, `SessionState`, `LessonPlayer`, `PlayerState` | `LessonSession`: the rules of one lesson run (current item, attempt count, when Continue unlocks). `LessonPlayer`: runs a lesson with the three interfaces (speak, listen, check). |
-| `repo` | `CourseRepository`, `ProgressRepository` (Phase 4) | Interfaces for loading lessons and saving progress. |
+| `repo` | `CourseRepository`, `ProgressRepository` | Interfaces for loading lessons and saving progress. |
+| `progress` | `CourseProgress`, `CourseOverview`, `LessonStatus` | The lock rule, and the course list as the home screen shows it. |
 
 A `SessionItem` is one screen of a lesson. Listen, Repeat and Answer steps
 are one item each. A mini-story step becomes several items: the story
@@ -104,12 +105,12 @@ first, then one item for each question.
 |---|---|---|
 | (root) | `MainActivity`, `MicOnApp` (Application), `AppContainer` | App start and manual dependency injection. |
 | `ui.navigation` | `AppNavHost`, routes | Navigation Compose. |
-| `ui.home` | `HomeScreen`, `HomeViewModel` | Courses, units, lessons, locks (Phase 4). |
+| `ui.home` | `HomeScreen`, `HomeViewModel` | Courses, units, lessons, and their status (locked, open, completed). |
 | `ui.lesson` | `LessonScreen`, `LessonViewModel` | The lesson screen. Shows the state of the `LessonPlayer`. |
 | `ui.settings` | `SettingsScreen`, `SettingsViewModel` | Speech speed (Phase 5). |
 | `ui.theme` | Material 3 theme | Colors and type. |
 | `data.content` | `AssetCourseRepository` | Reads `assets/courses/` and calls `LessonParser`. |
-| `data.progress` | `AppDatabase`, `LessonProgressEntity`, `LessonProgressDao`, `RoomProgressRepository` | Saved progress in Room (Phase 4). |
+| `data.progress` | `AppDatabase`, `LessonProgressEntity`, `LessonProgressDao`, `RoomProgressRepository` | Saved progress in Room. |
 | `data.speech` | `AndroidSpeechToText`, `AndroidTextSpeaker` | The built-in Android speech services. |
 
 ## The three replaceable interfaces
@@ -272,18 +273,32 @@ The test phone has **Android 10** (API 29). This decides what is possible.
 - JSON library: kotlinx.serialization. The step `type` field selects the
   step class.
 
-## Progress (`data.progress`, Phase 4)
+## Progress (`data.progress`)
 
-One Room table:
+One Room table, `lesson_progress`, with one row for each completed lesson:
 
 | Column | Meaning |
 |---|---|
 | `courseId`, `lessonId` | Primary key. |
-| `status` | `IN_PROGRESS` or `COMPLETED`. No row = not started. |
 | `completedAt` | Time of the first completion. |
 
-Lock rule (calculated, not stored): the first lesson of a course is
-unlocked. Every other lesson unlocks when the lesson before it is completed.
+No row means the lesson is not completed. `LessonViewModel` writes the row
+when the last step of a lesson is done.
+
+Lock rule (calculated, not stored; `CourseProgress` in `:domain`, with unit
+tests): the first lesson of a course is open. Every other lesson opens when
+the lesson before it is completed. The order is the order in `course.json`,
+across all units.
+
+The home screen watches the table. When a lesson is completed, the list
+updates by itself.
+
+## Navigation (`ui.navigation`)
+
+Two routes: `home` and `lesson/{courseId}/{lessonId}`. The phone's Back
+button and the Close button return from a lesson to the home screen.
+Leaving a lesson stops the speech and closes the microphone. A lesson that
+is left before its end is not saved; it starts from step 1 next time.
 
 ## Dependency injection
 

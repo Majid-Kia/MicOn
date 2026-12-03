@@ -116,7 +116,7 @@ Done when (test on the phone):
 
 ## Phase 2 — Lesson engine
 
-Status: **built on GitHub (version 0.3); waiting for the test on the phone**
+Status: **finished** (3 December 2026)
 
 The step-by-step flow is in `LessonPlayer` in the domain module. It
 is tested on the dev server with fake speech services (81 unit tests).
@@ -139,22 +139,22 @@ Tasks:
 Done when:
 
 - [x] All `:domain` unit tests pass on the dev server.
-- [ ] You can play the example lesson from the first step to the last.
-- [ ] Listen: the dialogue plays, and you can replay it.
-- [ ] Repeat: a correct repeat passes; a wrong sentence fails and shows the
+- [x] You can play the example lesson from the first step to the last.
+- [x] Listen: the dialogue plays, and you can replay it.
+- [x] Repeat: a correct repeat passes; a wrong sentence fails and shows the
       missing words.
-- [ ] Answer: a good answer passes; a short or off-topic answer fails and
+- [x] Answer: a good answer passes; a short or off-topic answer fails and
       shows what is missing.
-- [ ] Mini-story: the story plays, then every question is asked in order.
-- [ ] Continue stays locked until the answer passes or you have tried 3 times.
-- [ ] The model answer is shown and you can hear it.
-- [ ] Changing only the JSON file changes the lesson.
+- [x] Mini-story: the story plays, then every question is asked in order.
+- [x] Continue stays locked until the answer passes or you have tried 3 times.
+- [x] The model answer is shown and you can hear it.
+- [x] Changing only the JSON file changes the lesson.
 
 ---
 
 ## Phase 3 — Content
 
-Status: not started
+Status: **waiting for the lesson texts.** Three example lessons exist, written by Claude.
 
 The full B1 job interview course as JSON.
 
@@ -177,15 +177,17 @@ Done when:
 
 ## Phase 4 — Structure and progress
 
-Status: not started
+Status: **built on GitHub (version 0.4); waiting for the test on the phone**
+
+Done before Phase 3, because Phase 3 waits for the lesson texts.
 
 Tasks:
 
-- [ ] Home screen with the course, its units and lessons.
-- [ ] Navigation between home and lesson.
-- [ ] Room database for progress.
-- [ ] Mark a lesson completed when its last step is done.
-- [ ] Locked and unlocked lessons.
+- [x] Home screen with the course, its units and lessons.
+- [x] Navigation between home and lesson.
+- [x] Room database for progress.
+- [x] Mark a lesson completed when its last step is done.
+- [x] Locked and unlocked lessons.
 
 Done when:
 
