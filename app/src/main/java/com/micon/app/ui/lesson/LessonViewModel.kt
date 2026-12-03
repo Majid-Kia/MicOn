@@ -9,6 +9,7 @@ import com.micon.app.AppContainer
 import com.micon.domain.checker.AnswerChecker
 import com.micon.domain.repo.CourseRepository
 import com.micon.domain.repo.ProgressRepository
+import com.micon.domain.repo.SettingsRepository
 import com.micon.domain.session.LessonPlayer
 import com.micon.domain.session.PlayerState
 import com.micon.domain.speech.SpeechToText
@@ -40,6 +41,7 @@ class LessonViewModel(
     private val lessonId: String,
     private val courseRepository: CourseRepository,
     private val progressRepository: ProgressRepository,
+    private val settingsRepository: SettingsRepository,
     private val textSpeaker: TextSpeaker,
     private val speechToText: SpeechToText,
     private val answerChecker: AnswerChecker,
@@ -103,7 +105,14 @@ class LessonViewModel(
                     ?: error("Course \"$courseId\" was not found.")
                 val lesson = courseRepository.lesson(courseId, lessonId)
 
-                val lessonPlayer = LessonPlayer(lesson, course.language, textSpeaker, speechToText, answerChecker)
+                val lessonPlayer = LessonPlayer(
+                    lesson,
+                    course.language,
+                    textSpeaker,
+                    speechToText,
+                    answerChecker,
+                    speechRate = { settingsRepository.speechSpeed.value.rate },
+                )
                 player = lessonPlayer
                 autoPlay()
                 var saved = false
@@ -161,6 +170,7 @@ class LessonViewModel(
                     lessonId,
                     container.courseRepository,
                     container.progressRepository,
+                    container.settingsRepository,
                     container.textSpeaker,
                     container.speechToText,
                     container.answerChecker,

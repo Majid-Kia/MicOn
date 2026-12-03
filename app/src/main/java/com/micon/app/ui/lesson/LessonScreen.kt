@@ -32,9 +32,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.micon.app.AppContainer
+import com.micon.app.ui.common.ProblemCard
+import com.micon.app.ui.common.VoiceProblemCard
+import com.micon.app.ui.common.openAppSettings
+import com.micon.app.ui.common.openGoogleAppSettings
 import com.micon.domain.checker.CheckResult
 import com.micon.domain.session.LessonSession
 import com.micon.domain.session.PlayerActivity
@@ -64,6 +70,15 @@ fun LessonScreen(container: AppContainer, courseId: String, lessonId: String, on
         microphoneDenied = !granted
     }
 
+    // Runs every time the app comes back to the front, for example after the
+    // user has allowed the microphone in the phone's Settings app.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        val granted =
+            context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+        microphoneGranted = granted
+        if (granted) microphoneDenied = false
+    }
+
     LaunchedEffect(microphoneGranted) {
         if (microphoneGranted) viewModel.onMicrophoneAllowed()
     }
@@ -80,6 +95,7 @@ fun LessonScreen(container: AppContainer, courseId: String, lessonId: String, on
                 !microphoneGranted -> MicrophonePanel(
                     denied = microphoneDenied,
                     onAllow = { permissionLauncher.launch(Manifest.permission.RECORD_AUDIO) },
+                    onClose = onClose,
                 )
                 current is LessonUiState.Loading -> Text("Loading the lesson…")
                 current is LessonUiState.Failed ->
@@ -151,18 +167,9 @@ private fun LessonContent(
                 Text(player.partial, style = MaterialTheme.typography.bodyLarge)
             }
 
-            if (player.speakFailed) {
-                Text(
-                    "The text could not be spoken. Check that the phone has a text-to-speech " +
-                        "engine with an English voice (Settings > search for \"Text-to-speech\").",
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
+            if (player.speakFailed) VoiceProblemCard()
 
-            player.speechError?.let { error ->
-                Text(errorText(error), color = MaterialTheme.colorScheme.error)
-                player.errorDetail?.let { Text("Details: $it", style = MaterialTheme.typography.bodySmall) }
-            }
+            player.speechError?.let { error -> SpeechProblemCard(error, player.errorDetail) }
 
             val result = session.lastResult
             val showFeedback = player.activity == PlayerActivity.IDLE || player.activity == PlayerActivity.PLAYING_ANSWER
@@ -279,18 +286,66 @@ private fun FeedbackCard(
 }
 
 @Composable
-private fun MicrophonePanel(denied: Boolean, onAllow: () -> Unit) {
+private fun MicrophonePanel(denied: Boolean, onAllow: () -> Unit, onClose: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("MicOn needs the microphone", style = MaterialTheme.typography.headlineSmall)
         Text("In every lesson you answer by voice. The app listens only while a step says \"Speak now\".")
+        Button(onClick = onAllow) { Text("Allow microphone") }
         if (denied) {
-            Text(
-                "The microphone was not allowed. Tap the button again. If no dialog appears, " +
-                    "allow it in Settings > Apps > MicOn > Permissions, then come back.",
-                color = MaterialTheme.colorScheme.error,
+            // After two refusals Android does not show its dialog again. Then
+            // the permission can only be changed in the phone's Settings app.
+            ProblemCard(
+                title = "The microphone was not allowed",
+                text = "Tap \"Allow microphone\" again. If no dialog appears, tap the button below, " +
+                    "then Permissions > Microphone > Allow. When you come back, the lesson starts.",
+                actionLabel = "Open app settings",
+                action = ::openAppSettings,
             )
         }
-        Button(onClick = onAllow) { Text("Allow microphone") }
+        OutlinedButton(onClick = onClose) { Text("Back to the lessons") }
+    }
+}
+
+/** A recognizer or microphone problem: what happened and what to do next. */
+@Composable
+private fun SpeechProblemCard(error: SpeechError, detail: String?) {
+    when (error) {
+        SpeechError.NOTHING_HEARD -> ProblemCard(
+            title = "I did not hear you",
+            text = "Tap \"Try again\", wait for \"Speak now\", then speak clearly and a little louder. " +
+                "This did not count as an attempt.",
+        )
+        SpeechError.NO_PERMISSION -> ProblemCard(
+            title = "The microphone is not allowed",
+            text = "Tap the button, then Permissions > Microphone > Allow. Come back and tap \"Try again\".",
+            actionLabel = "Open app settings",
+            action = ::openAppSettings,
+        )
+        SpeechError.NO_NETWORK -> ProblemCard(
+            title = "No internet connection",
+            text = "Speech recognition on this phone needs the internet right now. Turn on Wi-Fi or " +
+                "mobile data and tap \"Try again\". To practise without internet, download the English " +
+                "language in the Google app: Settings > Voice > Offline speech recognition.",
+            detail = detail,
+        )
+        SpeechError.UNAVAILABLE -> ProblemCard(
+            title = "No speech recognition on this phone",
+            text = "MicOn uses the phone's own speech recognition. On most phones it is part of the " +
+                "Google app. Install the Google app or turn it on, then tap \"Try again\".",
+            actionLabel = "Open Google app settings",
+            action = ::openGoogleAppSettings,
+            detail = detail,
+        )
+        SpeechError.BUSY -> ProblemCard(
+            title = "The speech recognizer is busy",
+            text = "Another app may be using it. Wait a few seconds and tap \"Try again\".",
+            detail = detail,
+        )
+        SpeechError.OTHER -> ProblemCard(
+            title = "Speech recognition failed",
+            text = "Tap \"Try again\". If it fails again, check the internet connection.",
+            detail = detail,
+        )
     }
 }
 
@@ -328,14 +383,4 @@ private fun playLabel(item: SessionItem, attempts: Int, error: SpeechError?): St
     !item.needsSpeech -> "Play again"
     attempts == 0 && error == null -> "Start"
     else -> "Try again"
-}
-
-private fun errorText(error: SpeechError): String = when (error) {
-    SpeechError.NOTHING_HEARD -> "I did not hear anything. Try again and speak after the beep."
-    SpeechError.NO_PERMISSION ->
-        "MicOn may not use the microphone. Allow it in Settings > Apps > MicOn > Permissions."
-    SpeechError.NO_NETWORK -> "Speech recognition needs the internet right now, and there is no connection."
-    SpeechError.UNAVAILABLE -> "This phone has no speech recognition service. Install or turn on the Google app."
-    SpeechError.BUSY -> "The speech recognizer is busy. Wait a moment and try again."
-    SpeechError.OTHER -> "Speech recognition failed. Try again."
 }

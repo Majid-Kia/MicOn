@@ -249,6 +249,32 @@ class LessonPlayerTest {
     }
 
     @Test
+    fun everythingIsSpokenAtTheSpeedFromTheSettings() = runBlocking {
+        var rate = 0.8f
+        val lesson = Lesson(1, "demo", "Demo", null, listOf(listen, story, answer))
+        val player = LessonPlayer(lesson, "en-GB", speaker, stt, KeywordAnswerChecker(), speechRate = { rate })
+
+        player.play() // dialogue: three lines
+        assertEquals(listOf(0.8f, 0.8f, 0.8f), speaker.spoken.map { it.second.rate })
+        assertTrue(speaker.spoken[0].second.pitch != speaker.spoken[1].second.pitch) // voices still differ
+
+        rate = 0.6f // the user changes the setting during the lesson
+        player.next()
+        player.play() // story
+        player.next()
+        stt.willHear("I do not know")
+        player.play() // story question
+        player.playModelAnswer()
+        assertEquals(listOf(0.6f, 0.6f, 0.6f), speaker.spoken.drop(3).map { it.second.rate })
+    }
+
+    @Test
+    fun withoutASettingTheSpeedIsNormal() = runBlocking {
+        player(listen).play()
+        assertTrue(speaker.spoken.all { it.second.rate == 1.0f })
+    }
+
+    @Test
     fun cancellingPlayLeavesThePlayerIdle() = runBlocking {
         speaker.hangs = true
         val player = player(listen)

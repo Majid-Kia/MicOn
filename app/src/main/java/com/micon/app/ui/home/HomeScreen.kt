@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,6 +16,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -30,7 +32,11 @@ import com.micon.domain.progress.LessonStatus
 
 /** The first screen: every course with its units and lessons. */
 @Composable
-fun HomeScreen(container: AppContainer, onOpenLesson: (courseId: String, lessonId: String) -> Unit) {
+fun HomeScreen(
+    container: AppContainer,
+    onOpenLesson: (courseId: String, lessonId: String) -> Unit,
+    onOpenSettings: () -> Unit,
+) {
     val viewModel: HomeViewModel = viewModel(factory = HomeViewModel.factory(container))
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -46,14 +52,18 @@ fun HomeScreen(container: AppContainer, onOpenLesson: (courseId: String, lessonI
                     Text(current.message, color = MaterialTheme.colorScheme.error)
                     Button(onClick = viewModel::load) { Text("Try again") }
                 }
-                is HomeUiState.Ready -> CourseList(current.courses, onOpenLesson)
+                is HomeUiState.Ready -> CourseList(current.courses, onOpenLesson, onOpenSettings)
             }
         }
     }
 }
 
 @Composable
-private fun CourseList(courses: List<CourseOverview>, onOpenLesson: (String, String) -> Unit) {
+private fun CourseList(
+    courses: List<CourseOverview>,
+    onOpenLesson: (String, String) -> Unit,
+    onOpenSettings: () -> Unit,
+) {
     val context = LocalContext.current
     val version = remember {
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull()
@@ -65,6 +75,11 @@ private fun CourseList(courses: List<CourseOverview>, onOpenLesson: (String, Str
         contentPadding = PaddingValues(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        item(key = "settings") {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = onOpenSettings) { Text("Settings") }
+            }
+        }
         courses.forEach { course ->
             item(key = "course/${course.id}") {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

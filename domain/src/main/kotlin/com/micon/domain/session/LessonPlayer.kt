@@ -48,6 +48,8 @@ class LessonPlayer(
     private val speaker: TextSpeaker,
     private val speechToText: SpeechToText,
     private val checker: AnswerChecker,
+    /** How fast the text is spoken (1.0 = normal). Read again before every sentence. */
+    private val speechRate: () -> Float = { 1.0f },
 ) {
     private val session = LessonSession(lesson)
 
@@ -66,13 +68,13 @@ class LessonPlayer(
         try {
             when (item) {
                 is SessionItem.Listen -> finishListening(speakDialogue(item.step.lines))
-                is SessionItem.Story -> finishListening(speaker.speak(item.step.story))
+                is SessionItem.Story -> finishListening(say(item.step.story))
                 is SessionItem.Repeat -> {
-                    noteSpeakResult(speaker.speak(item.step.text))
+                    noteSpeakResult(say(item.step.text))
                     listenAndCheck { checker.checkRepeat(it, item.step.text, item.step.minSimilarity) }
                 }
                 is SessionItem.Question -> {
-                    noteSpeakResult(speaker.speak(item.question.question))
+                    noteSpeakResult(say(item.question.question))
                     listenAndCheck { checker.checkAnswer(it, item.question) }
                 }
             }
@@ -88,7 +90,7 @@ class LessonPlayer(
         val text = session.state.lastResult?.modelAnswer?.takeIf { it.isNotBlank() } ?: return
         _state.update { it.copy(activity = PlayerActivity.PLAYING_ANSWER, speakFailed = false) }
         try {
-            noteSpeakResult(speaker.speak(text))
+            noteSpeakResult(say(text))
         } finally {
             _state.update { it.copy(activity = PlayerActivity.IDLE) }
         }
@@ -110,10 +112,14 @@ class LessonPlayer(
         lines.forEachIndexed { index, line ->
             _state.update { it.copy(speakingLine = index) }
             val pitch = PITCHES[speakers.indexOf(line.speaker) % PITCHES.size]
-            if (!speaker.speak(line.text, SpeakOptions(pitch = pitch))) return false
+            if (!say(line.text, pitch)) return false
         }
         return true
     }
+
+    /** Speaks one text at the speed from the settings. */
+    private suspend fun say(text: String, pitch: Float = 1.0f): Boolean =
+        speaker.speak(text, SpeakOptions(rate = speechRate(), pitch = pitch))
 
     /** The text is also on the screen, so the user may continue even if it was not spoken. */
     private fun finishListening(spoken: Boolean) {
