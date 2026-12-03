@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "id": "u02-l02-your-weaknesses",
+  "title": "Your weaknesses",
+  "summary": "Talk about a weakness and how you are working on it.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Talking about a weakness",
+      "lines": [
+        { "speaker": "Interviewer", "text": "What is your biggest weakness?" },
+        { "speaker": "Anna", "text": "Sometimes I get nervous when I speak in front of a group." },
+        { "speaker": "Interviewer", "text": "I see. What are you doing about it?" },
+        { "speaker": "Anna", "text": "I am working on it. Last month I joined a speaking club." },
+        { "speaker": "Interviewer", "text": "Is it helping?" },
+        { "speaker": "Anna", "text": "Yes. I practice every week, and I feel more confident now." },
+        { "speaker": "Interviewer", "text": "Good. Do you have another weakness?" },
+        { "speaker": "Anna", "text": "I sometimes take too much time to check my work. Now I set a time limit for each task." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "Sometimes I get nervous when I speak in front of a group."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "I am working on it."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "I feel more confident now."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Anna's weakness",
+      "story": "Anna is an accountant. She is very good with numbers, but she does not like speaking in front of people. Two months ago, her manager asked her to give a presentation. Anna was very nervous, and she spoke too fast. After that, she joined a speaking club. The club meets every Thursday evening. Now Anna practices every week. Last week she gave a second presentation, and it went well.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is Anna's job?",
+          "check": { "keywordGroups": [ { "label": "her job", "anyOf": ["accountant"] } ] },
+          "modelAnswers": ["She is an accountant."]
+        },
+        {
+          "id": "q2",
+          "question": "What is she good with?",
+          "check": { "keywordGroups": [ { "label": "her strong point", "anyOf": ["number*"] } ] },
+          "modelAnswers": ["She is good with numbers."]
+        },
+        {
+          "id": "q3",
+          "question": "What does she not like?",
+          "check": { "keywordGroups": [ { "label": "what she does not like", "anyOf": ["speak*", "talk*", "presentation*"] } ] },
+          "modelAnswers": ["She does not like speaking in front of people."]
+        },
+        {
+          "id": "q4",
+          "question": "Who asked her to give a presentation?",
+          "check": { "keywordGroups": [ { "label": "the person", "anyOf": ["manager", "boss"] } ] },
+          "modelAnswers": ["Her manager asked her."]
+        },
+        {
+          "id": "q5",
+          "question": "How did Anna feel?",
+          "check": { "keywordGroups": [ { "label": "her feeling", "anyOf": ["nervous"] } ] },
+          "modelAnswers": ["She was very nervous."]
+        },
+        {
+          "id": "q6",
+          "question": "What did she join?",
+          "check": { "keywordGroups": [ { "label": "what she joined", "anyOf": ["club"] } ] },
+          "modelAnswers": ["She joined a speaking club."]
+        },
+        {
+          "id": "q7",
+          "question": "When does the club meet?",
+          "check": { "keywordGroups": [ { "label": "the day", "anyOf": ["thursday", "thursdays"] } ] },
+          "modelAnswers": ["It meets every Thursday evening."]
+        },
+        {
+          "id": "q8",
+          "question": "How was her second presentation?",
+          "check": { "keywordGroups": [ { "label": "how it went", "anyOf": ["well", "good", "better", "fine", "great"] } ] },
+          "modelAnswers": ["It went well."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "What is your biggest weakness?",
+      "hint": "Choose a small, real weakness. Start with \"Sometimes I\".",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a weakness",
+            "anyOf": ["sometimes", "weakness*", "i am not", "i do not", "i can not", "i find it", "difficult", "hard for me", "nervous", "too much", "too many", "too fast", "too slow", "i am too", "i need to", "problem", "shy"]
+          }
+        ],
+        "minWords": 6
+      },
+      "modelAnswers": [
+        "Sometimes I get nervous when I speak in front of a group.",
+        "My weakness is that I sometimes take too much time to check my work."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "What are you doing to improve?",
+      "hint": "Say one thing you do now. For example: a course, practice, or a new habit.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "what you do",
+            "anyOf": ["i am working on", "i am learning", "i am taking", "i am trying", "i am practicing", "i am practising", "i am doing", "i am reading", "i practice", "i practise", "i try", "i joined", "i started", "i set", "i use", "i make", "i ask", "i read", "i plan", "i write", "i take", "i learn", "i study", "now i"]
+          }
+        ],
+        "minWords": 6
+      },
+      "modelAnswers": [
+        "I am working on it. I joined a speaking club, and I practice every week.",
+        "Now I set a time limit for each task."
+      ]
+    }
+  ]
+}

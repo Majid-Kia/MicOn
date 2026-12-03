@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "id": "u02-l03-your-skills",
+  "title": "Your skills",
+  "summary": "Talk about your languages and your computer skills.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Questions about your skills",
+      "lines": [
+        { "speaker": "Interviewer", "text": "What skills do you have for this job?" },
+        { "speaker": "Sara", "text": "I have good computer skills. I use spreadsheets every day." },
+        { "speaker": "Interviewer", "text": "Which languages do you speak?" },
+        { "speaker": "Sara", "text": "I speak Spanish and English. Spanish is my first language." },
+        { "speaker": "Interviewer", "text": "How good is your English?" },
+        { "speaker": "Sara", "text": "I can talk to customers and write emails in English." },
+        { "speaker": "Interviewer", "text": "Are you good at learning new programs?" },
+        { "speaker": "Sara", "text": "Yes, I learn new software quickly." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "I have good computer skills."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "I can talk to customers and write emails in English."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "I learn new software quickly."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Sara's skills",
+      "story": "Sara works in a travel agency. She speaks three languages: Spanish, English, and a little French. Every day she uses a computer to book flights and hotels. She types very fast. She is also good at talking to customers on the phone. Last year the agency got a new booking system. Sara learned it in one week, and then she taught her colleagues.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Where does Sara work?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["travel agency", "agency"] } ] },
+          "modelAnswers": ["She works in a travel agency."]
+        },
+        {
+          "id": "q2",
+          "question": "How many languages does she speak?",
+          "check": { "keywordGroups": [ { "label": "the number", "anyOf": ["three"] } ] },
+          "modelAnswers": ["She speaks three languages."]
+        },
+        {
+          "id": "q3",
+          "question": "Which languages does she speak?",
+          "check": { "keywordGroups": [ { "label": "the languages", "anyOf": ["spanish", "english", "french"] } ] },
+          "modelAnswers": ["She speaks Spanish, English, and a little French."]
+        },
+        {
+          "id": "q4",
+          "question": "What does she book?",
+          "check": { "keywordGroups": [ { "label": "what she books", "anyOf": ["flight*", "hotel*"] } ] },
+          "modelAnswers": ["She books flights and hotels."]
+        },
+        {
+          "id": "q5",
+          "question": "How does she type?",
+          "check": { "keywordGroups": [ { "label": "how she types", "anyOf": ["fast", "quickly"] } ] },
+          "modelAnswers": ["She types very fast."]
+        },
+        {
+          "id": "q6",
+          "question": "What did the agency get last year?",
+          "check": { "keywordGroups": [ { "label": "the new thing", "anyOf": ["system"] } ] },
+          "modelAnswers": ["It got a new booking system."]
+        },
+        {
+          "id": "q7",
+          "question": "How fast did Sara learn the system?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["one week", "a week"] } ] },
+          "modelAnswers": ["She learned it in one week."]
+        },
+        {
+          "id": "q8",
+          "question": "Who did she teach?",
+          "check": { "keywordGroups": [ { "label": "the people", "anyOf": ["colleague*", "coworker*", "co worker*", "team"] } ] },
+          "modelAnswers": ["She taught her colleagues."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "Which languages do you speak?",
+      "hint": "Name your languages. Say which one is your first language.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "your languages",
+            "anyOf": ["i speak", "i can speak", "my first language", "my native language", "my mother tongue", "language*", "english"]
+          }
+        ],
+        "minWords": 5
+      },
+      "modelAnswers": [
+        "I speak Spanish and English. Spanish is my first language.",
+        "My first language is Arabic, and I also speak English."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "What computer skills do you have?",
+      "hint": "Name the programs or tools you use. Say what you do with them.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a skill or a tool",
+            "anyOf": ["i use", "i can", "i know", "i am good at", "i am good with", "i work with", "i have", "computer*", "program*", "software", "email*", "internet", "spreadsheet*", "excel", "word", "type", "typing"]
+          }
+        ],
+        "minWords": 6
+      },
+      "modelAnswers": [
+        "I have good computer skills. I use spreadsheets every day.",
+        "I can use Word and Excel, and I type fast."
+      ]
+    }
+  ]
+}

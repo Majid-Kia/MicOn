@@ -1,0 +1,152 @@
+{
+  "formatVersion": 1,
+  "id": "u06-l02-saying-goodbye",
+  "title": "Saying thank you and goodbye",
+  "summary": "Finish the interview well.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "The last minute of the interview",
+      "lines": [
+        { "speaker": "Interviewer", "text": "Thank you, Lena. That is all from my side." },
+        { "speaker": "Lena", "text": "Thank you for your time. It was nice to meet you." },
+        { "speaker": "Interviewer", "text": "It was nice to meet you too. Are you still interested in the job?" },
+        { "speaker": "Lena", "text": "Yes, very much. I would be happy to work here." },
+        { "speaker": "Interviewer", "text": "Good. We will contact you by the end of the week." },
+        { "speaker": "Lena", "text": "Great. I look forward to hearing from you." },
+        { "speaker": "Interviewer", "text": "Goodbye, and have a nice day." },
+        { "speaker": "Lena", "text": "Goodbye. Have a nice day too." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "Thank you for your time."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "It was nice to meet you."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "I look forward to hearing from you."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Lena gets a call",
+      "story": "Lena's interview at the department store was on Monday. At the end, she thanked the interviewer and shook his hand. That evening she wrote a short email to say thank you again. On Thursday morning her phone rang. It was the manager of the department store. He offered her the job. Lena was very happy and said yes. She will start on the first of next month.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "When was Lena's interview?",
+          "check": { "keywordGroups": [ { "label": "the day", "anyOf": ["monday"] } ] },
+          "modelAnswers": ["It was on Monday."]
+        },
+        {
+          "id": "q2",
+          "question": "What did she do at the end of the interview?",
+          "check": { "keywordGroups": [ { "label": "what she did", "anyOf": ["thank*", "shook", "hand"] } ] },
+          "modelAnswers": ["She thanked the interviewer."]
+        },
+        {
+          "id": "q3",
+          "question": "What did she write that evening?",
+          "check": { "keywordGroups": [ { "label": "what she wrote", "anyOf": ["email", "e mail", "mail", "message"] } ] },
+          "modelAnswers": ["She wrote a short email."]
+        },
+        {
+          "id": "q4",
+          "question": "When did her phone ring?",
+          "check": { "keywordGroups": [ { "label": "the day", "anyOf": ["thursday"] } ] },
+          "modelAnswers": ["It rang on Thursday morning."]
+        },
+        {
+          "id": "q5",
+          "question": "Who called her?",
+          "check": { "keywordGroups": [ { "label": "the person", "anyOf": ["manager"] } ] },
+          "modelAnswers": ["The manager of the department store called her."]
+        },
+        {
+          "id": "q6",
+          "question": "What did the manager offer her?",
+          "check": { "keywordGroups": [ { "label": "the offer", "anyOf": ["job"] } ] },
+          "modelAnswers": ["He offered her the job."]
+        },
+        {
+          "id": "q7",
+          "question": "How did Lena feel?",
+          "check": { "keywordGroups": [ { "label": "her feeling", "anyOf": ["happy", "glad", "excited"] } ] },
+          "modelAnswers": ["She was very happy."]
+        },
+        {
+          "id": "q8",
+          "question": "When will she start?",
+          "check": { "keywordGroups": [ { "label": "the date", "anyOf": ["next month", "first"] } ] },
+          "modelAnswers": ["She will start on the first of next month."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "That is all from my side. Thank you for coming today.",
+      "hint": "Say thank you, and say that it was nice to meet the interviewer.",
+      "check": {
+        "keywordGroups": [
+          { "label": "thank you", "anyOf": ["thank you", "thanks"] },
+          {
+            "label": "something friendly",
+            "anyOf": ["nice to meet", "good to meet", "great to meet", "pleasure", "your time", "inviting me", "happy to", "glad to", "enjoyed", "nice talking", "the opportunity", "nice day"]
+          }
+        ],
+        "minWords": 5
+      },
+      "modelAnswers": [
+        "Thank you for your time. It was nice to meet you.",
+        "Thank you very much. It was a pleasure to meet you."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "Are you still interested in the job?",
+      "hint": "Say yes, and say that you would be happy to work here.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "your interest",
+            "anyOf": ["yes", "very much", "interested", "i would be happy", "i would love", "i would like", "i want", "of course", "definitely", "absolutely", "sure"]
+          }
+        ],
+        "minWords": 5
+      },
+      "modelAnswers": [
+        "Yes, very much. I would be happy to work here.",
+        "Yes, I am very interested in this job."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s8",
+      "question": "We will contact you by the end of the week. Goodbye!",
+      "hint": "Say that you look forward to it, and say goodbye.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a goodbye",
+            "anyOf": ["goodbye", "good bye", "bye", "look forward", "looking forward", "nice day", "good day", "see you", "thank you", "thanks", "hear from you", "take care"]
+          }
+        ],
+        "minWords": 4
+      },
+      "modelAnswers": [
+        "Great. I look forward to hearing from you. Goodbye.",
+        "Thank you. Goodbye, and have a nice day."
+      ]
+    }
+  ]
+}

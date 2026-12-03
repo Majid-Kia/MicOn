@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "id": "u05-l02-hours-and-start-date",
+  "title": "Hours and start date",
+  "summary": "Say when you can start and when you can work.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Practical questions",
+      "lines": [
+        { "speaker": "Interviewer", "text": "When can you start?" },
+        { "speaker": "Sam", "text": "I can start on the first of next month." },
+        { "speaker": "Interviewer", "text": "Do you need to give notice at your current job?" },
+        { "speaker": "Sam", "text": "Yes, I need to give two weeks' notice." },
+        { "speaker": "Interviewer", "text": "This job has morning and evening shifts. Is that a problem?" },
+        { "speaker": "Sam", "text": "No, that is no problem. I am flexible." },
+        { "speaker": "Interviewer", "text": "Can you work on weekends?" },
+        { "speaker": "Sam", "text": "I can work on Saturdays, but I prefer not to work on Sundays." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "I can start on the first of next month."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "I need to give two weeks' notice."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "That is no problem. I am flexible."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Sam's new hours",
+      "story": "Sam works in a supermarket from Monday to Friday. He starts at six in the morning and finishes at two in the afternoon. Now he has an interview at a big hotel. The hotel needs people for the evening shift, from four to eleven. Sam can work in the evening, and he can work on Saturdays. But on Sundays he plays football with his son. He must give two weeks' notice at the supermarket. He can start at the hotel on the first of June.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Where does Sam work now?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["supermarket"] } ] },
+          "modelAnswers": ["He works in a supermarket."]
+        },
+        {
+          "id": "q2",
+          "question": "What time does he start work?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["six"] } ] },
+          "modelAnswers": ["He starts at six in the morning."]
+        },
+        {
+          "id": "q3",
+          "question": "What time does he finish?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["two", "afternoon"] } ] },
+          "modelAnswers": ["He finishes at two in the afternoon."]
+        },
+        {
+          "id": "q4",
+          "question": "Where is his interview?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["hotel"] } ] },
+          "modelAnswers": ["It is at a big hotel."]
+        },
+        {
+          "id": "q5",
+          "question": "Which shift does the hotel need people for?",
+          "check": { "keywordGroups": [ { "label": "the shift", "anyOf": ["evening"] } ] },
+          "modelAnswers": ["The evening shift."]
+        },
+        {
+          "id": "q6",
+          "question": "Can Sam work on Saturdays?",
+          "check": { "keywordGroups": [ { "label": "the answer", "anyOf": ["yes", "can work"] } ] },
+          "modelAnswers": ["Yes, he can."]
+        },
+        {
+          "id": "q7",
+          "question": "What does he do on Sundays?",
+          "check": { "keywordGroups": [ { "label": "what he does", "anyOf": ["football", "soccer", "plays", "son"] } ] },
+          "modelAnswers": ["He plays football with his son."]
+        },
+        {
+          "id": "q8",
+          "question": "How much notice must he give?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["two weeks"] } ] },
+          "modelAnswers": ["He must give two weeks' notice."]
+        },
+        {
+          "id": "q9",
+          "question": "When can he start at the hotel?",
+          "check": { "keywordGroups": [ { "label": "the date", "anyOf": ["june"] } ] },
+          "modelAnswers": ["He can start on the first of June."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "When can you start?",
+      "hint": "Give a date or a time. For example: \"next month\" or \"in two weeks\".",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "when",
+            "anyOf": ["i can start", "i could start", "i am available", "immediately", "right away", "tomorrow", "next", "week*", "month*", "notice", "now", "soon", "as soon as", "monday", "first"]
+          }
+        ],
+        "minWords": 4
+      },
+      "modelAnswers": [
+        "I can start on the first of next month.",
+        "I need to give two weeks' notice, so I can start in three weeks."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "Can you work evenings and weekends?",
+      "hint": "Say what is possible for you and what is not.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "what is possible",
+            "anyOf": ["i can", "i could", "i am flexible", "flexible", "no problem", "i prefer", "i would prefer", "i am available", "possible", "yes", "no", "sure", "of course", "unfortunately"]
+          }
+        ],
+        "minWords": 6
+      },
+      "modelAnswers": [
+        "Yes, I can work evenings. I can work on Saturdays, but I prefer not to work on Sundays.",
+        "That is no problem. I am flexible."
+      ]
+    }
+  ]
+}

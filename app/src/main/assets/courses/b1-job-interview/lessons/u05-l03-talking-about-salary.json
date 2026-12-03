@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "id": "u05-l03-talking-about-salary",
+  "title": "Talking about salary",
+  "summary": "Answer the salary question politely.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "The salary question",
+      "lines": [
+        { "speaker": "Interviewer", "text": "What salary do you expect?" },
+        { "speaker": "Helen", "text": "Based on my experience, I am looking for about forty thousand a year." },
+        { "speaker": "Interviewer", "text": "I see. Our budget for this position is a little lower." },
+        { "speaker": "Helen", "text": "I understand. I am open to discussing it." },
+        { "speaker": "Interviewer", "text": "We also offer extra holidays and free training." },
+        { "speaker": "Helen", "text": "That sounds good. The whole package is important to me." },
+        { "speaker": "Interviewer", "text": "Is the salary the most important thing for you?" },
+        { "speaker": "Helen", "text": "No. The work and the team are more important to me." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "I am looking for about forty thousand a year."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "I am open to discussing it."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "The work and the team are more important to me."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Helen talks about money",
+      "story": "Helen is an office manager. She has ten years of experience. Before her interview, she looked at job websites to see the usual salary for her job. In the interview, the manager asked about her salary. Helen did not say a number first. She asked about the tasks and the working hours. Then she said a range, not one number. The company also offered twenty-five days of holiday and free language courses. Helen was happy with the offer, and she took the job.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is Helen's job?",
+          "check": { "keywordGroups": [ { "label": "her job", "anyOf": ["manager"] } ] },
+          "modelAnswers": ["She is an office manager."]
+        },
+        {
+          "id": "q2",
+          "question": "How many years of experience does she have?",
+          "check": { "keywordGroups": [ { "label": "the number", "anyOf": ["ten"] } ] },
+          "modelAnswers": ["She has ten years of experience."]
+        },
+        {
+          "id": "q3",
+          "question": "Where did she look before the interview?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["website*", "web site*", "internet", "online"] } ] },
+          "modelAnswers": ["She looked at job websites."]
+        },
+        {
+          "id": "q4",
+          "question": "What did the manager ask about?",
+          "check": { "keywordGroups": [ { "label": "the topic", "anyOf": ["salary", "money", "pay"] } ] },
+          "modelAnswers": ["The manager asked about her salary."]
+        },
+        {
+          "id": "q5",
+          "question": "What did Helen ask about?",
+          "check": { "keywordGroups": [ { "label": "her questions", "anyOf": ["task*", "hours"] } ] },
+          "modelAnswers": ["She asked about the tasks and the working hours."]
+        },
+        {
+          "id": "q6",
+          "question": "Did she say one number or a range?",
+          "check": { "keywordGroups": [ { "label": "the answer", "anyOf": ["range"] } ] },
+          "modelAnswers": ["She said a range."]
+        },
+        {
+          "id": "q7",
+          "question": "How many days of holiday did the company offer?",
+          "check": { "keywordGroups": [ { "label": "the number", "anyOf": ["twenty five"] } ] },
+          "modelAnswers": ["It offered twenty-five days of holiday."]
+        },
+        {
+          "id": "q8",
+          "question": "What courses did the company offer?",
+          "check": { "keywordGroups": [ { "label": "the courses", "anyOf": ["language*"] } ] },
+          "modelAnswers": ["It offered free language courses."]
+        },
+        {
+          "id": "q9",
+          "question": "Did Helen take the job?",
+          "check": { "keywordGroups": [ { "label": "the answer", "anyOf": ["yes", "took"] } ] },
+          "modelAnswers": ["Yes, she took the job."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "What salary do you expect?",
+      "hint": "Give a range, or say that you are open to discussing it. Any currency is fine.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "your answer",
+            "anyOf": ["i expect", "i am looking for", "i would like", "i am open", "i hope", "i think", "between", "around", "about", "salary", "based on", "flexible", "negotiable", "discuss*", "a month", "per month", "a year", "per year"]
+          }
+        ],
+        "minWords": 7
+      },
+      "modelAnswers": [
+        "Based on my experience, I am looking for about forty thousand a year.",
+        "I am open to discussing it. The whole package is important to me."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "Is the salary the most important thing for you?",
+      "hint": "Say what is important to you in a job.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "what is important",
+            "anyOf": ["important", "i want", "i like", "i need", "for me", "i think", "i enjoy", "i care", "matters"]
+          }
+        ],
+        "minWords": 7
+      },
+      "modelAnswers": [
+        "No. The work and the team are more important to me.",
+        "The salary is important, but I also want to learn and grow."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "formatVersion": 1,
+  "id": "u04-l03-working-under-pressure",
+  "title": "Working under pressure",
+  "summary": "Talk about deadlines, stress, and a mistake you learned from.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Deadlines and mistakes",
+      "lines": [
+        { "speaker": "Interviewer", "text": "How do you work under pressure?" },
+        { "speaker": "Karim", "text": "I stay calm and make a list of the most important tasks." },
+        { "speaker": "Interviewer", "text": "Tell me about a time you had a tight deadline." },
+        { "speaker": "Karim", "text": "Last spring, we had to finish a website in one week." },
+        { "speaker": "Interviewer", "text": "How did you manage it?" },
+        { "speaker": "Karim", "text": "I planned every day carefully, and I asked a colleague for help." },
+        { "speaker": "Interviewer", "text": "Have you ever made a mistake at work?" },
+        { "speaker": "Karim", "text": "Yes. Once I sent an email to the wrong customer. I said sorry, and now I always check twice." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "I stay calm and make a list of the most important tasks."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "We had to finish a website in one week."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "Now I always check twice."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Karim's deadline",
+      "story": "Karim builds websites for a small company. Last spring, a customer needed a new website in one week. Usually this work takes three weeks. Karim made a list of all the tasks. He did the most important tasks first. He also asked his colleague Julia to help with the pictures. They worked late on two evenings. On Friday afternoon, the website was ready. The customer was very happy and ordered a second website.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does Karim build?",
+          "check": { "keywordGroups": [ { "label": "what he builds", "anyOf": ["website*", "web site*"] } ] },
+          "modelAnswers": ["He builds websites."]
+        },
+        {
+          "id": "q2",
+          "question": "When did the customer need the website?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["one week", "a week"] } ] },
+          "modelAnswers": ["The customer needed it in one week."]
+        },
+        {
+          "id": "q3",
+          "question": "How long does this work usually take?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["three weeks"] } ] },
+          "modelAnswers": ["It usually takes three weeks."]
+        },
+        {
+          "id": "q4",
+          "question": "What did Karim make?",
+          "check": { "keywordGroups": [ { "label": "what he made", "anyOf": ["list"] } ] },
+          "modelAnswers": ["He made a list of all the tasks."]
+        },
+        {
+          "id": "q5",
+          "question": "Which tasks did he do first?",
+          "check": { "keywordGroups": [ { "label": "the tasks", "anyOf": ["important"] } ] },
+          "modelAnswers": ["He did the most important tasks first."]
+        },
+        {
+          "id": "q6",
+          "question": "Who helped him?",
+          "check": { "keywordGroups": [ { "label": "the person", "anyOf": ["colleague", "julia", "coworker", "co worker"] } ] },
+          "modelAnswers": ["His colleague Julia helped him."]
+        },
+        {
+          "id": "q7",
+          "question": "What did Julia help with?",
+          "check": { "keywordGroups": [ { "label": "what she helped with", "anyOf": ["picture*", "photo*", "image*"] } ] },
+          "modelAnswers": ["She helped with the pictures."]
+        },
+        {
+          "id": "q8",
+          "question": "When was the website ready?",
+          "check": { "keywordGroups": [ { "label": "the day", "anyOf": ["friday"] } ] },
+          "modelAnswers": ["It was ready on Friday afternoon."]
+        },
+        {
+          "id": "q9",
+          "question": "What did the customer order?",
+          "check": { "keywordGroups": [ { "label": "what the customer ordered", "anyOf": ["website", "web site", "second", "another"] } ] },
+          "modelAnswers": ["The customer ordered a second website."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "How do you work under pressure?",
+      "hint": "Say what you do to stay calm and finish your work.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "what you do",
+            "anyOf": ["i stay", "i make", "i plan", "i try", "i work", "i focus", "i start", "i do", "i ask", "i take", "i write", "i organize", "i organise", "i keep", "i am", "i can", "i think", "i like"]
+          }
+        ],
+        "minWords": 7
+      },
+      "modelAnswers": [
+        "I stay calm and make a list of the most important tasks.",
+        "I work well under pressure. I plan my time and do one task at a time."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "Tell me about a mistake you made. What did you learn?",
+      "hint": "Say the mistake in one sentence. Then say what you do now.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "the mistake",
+            "anyOf": ["mistake", "wrong", "forgot", "late", "once", "error", "i sent", "i lost", "i did not", "i missed", "i made", "i was", "i broke"]
+          },
+          {
+            "label": "what you learned",
+            "anyOf": ["now i", "i learned", "i always", "i check", "since then", "after that", "i never", "i try", "careful*", "double check", "twice"]
+          }
+        ],
+        "minGroups": 1,
+        "minWords": 10
+      },
+      "modelAnswers": [
+        "Once I sent an email to the wrong customer. Now I always check twice.",
+        "I forgot an important meeting. I learned to write everything in my calendar."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "formatVersion": 1,
+  "id": "u06-l01-your-questions",
+  "title": "Your questions",
+  "summary": "Ask good questions at the end of the interview.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Do you have any questions?",
+      "lines": [
+        { "speaker": "Interviewer", "text": "Do you have any questions for me?" },
+        { "speaker": "Zara", "text": "Yes, I do. What does a normal day in this job look like?" },
+        { "speaker": "Interviewer", "text": "You would work with the sales team and answer customer emails." },
+        { "speaker": "Zara", "text": "How big is the team?" },
+        { "speaker": "Interviewer", "text": "There are six people in the team." },
+        { "speaker": "Zara", "text": "Is there any training for new employees?" },
+        { "speaker": "Interviewer", "text": "Yes, there is a two-week training at the start." },
+        { "speaker": "Zara", "text": "That sounds great. And what are the next steps?" },
+        { "speaker": "Interviewer", "text": "We will call you next week." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "What does a normal day in this job look like?"
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "Is there any training for new employees?"
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "What are the next steps?"
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Zara's questions",
+      "story": "Zara had an interview at a marketing company. At the end, the interviewer asked if she had any questions. Zara had three questions in her notebook. First, she asked about a normal day in the job. Then she asked about the team. The team has six people, and they work in one big room. Her last question was about training. New employees get two weeks of training. The interviewer liked her questions and promised to call her next week.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What kind of company is it?",
+          "check": { "keywordGroups": [ { "label": "the kind of company", "anyOf": ["marketing"] } ] },
+          "modelAnswers": ["It is a marketing company."]
+        },
+        {
+          "id": "q2",
+          "question": "How many questions did Zara have?",
+          "check": { "keywordGroups": [ { "label": "the number", "anyOf": ["three"] } ] },
+          "modelAnswers": ["She had three questions."]
+        },
+        {
+          "id": "q3",
+          "question": "Where were her questions?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["notebook", "note book", "book"] } ] },
+          "modelAnswers": ["They were in her notebook."]
+        },
+        {
+          "id": "q4",
+          "question": "What did she ask about first?",
+          "check": { "keywordGroups": [ { "label": "her first question", "anyOf": ["day", "job"] } ] },
+          "modelAnswers": ["She asked about a normal day in the job."]
+        },
+        {
+          "id": "q5",
+          "question": "How many people are in the team?",
+          "check": { "keywordGroups": [ { "label": "the number", "anyOf": ["six"] } ] },
+          "modelAnswers": ["There are six people in the team."]
+        },
+        {
+          "id": "q6",
+          "question": "Where does the team work?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["room", "office"] } ] },
+          "modelAnswers": ["They work in one big room."]
+        },
+        {
+          "id": "q7",
+          "question": "What was her last question about?",
+          "check": { "keywordGroups": [ { "label": "the topic", "anyOf": ["training"] } ] },
+          "modelAnswers": ["It was about training."]
+        },
+        {
+          "id": "q8",
+          "question": "How long is the training?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["two weeks", "two week"] } ] },
+          "modelAnswers": ["It is two weeks long."]
+        },
+        {
+          "id": "q9",
+          "question": "When will the interviewer call her?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["next week"] } ] },
+          "modelAnswers": ["Next week."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "Do you have any questions for me? Ask one question about the job.",
+      "hint": "Now you ask. For example: ask about a normal day, the tasks, or the working hours.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a question",
+            "anyOf": ["what", "how", "when", "where", "who", "which", "is there", "are there", "do you", "does", "can you", "could you", "can i", "do i", "will i", "would i"]
+          }
+        ],
+        "minWords": 5
+      },
+      "modelAnswers": [
+        "What does a normal day in this job look like?",
+        "Yes. What are the working hours?"
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "Now ask me a question about the team or the training.",
+      "hint": "Start with \"How\", \"Who\", or \"Is there\".",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a question",
+            "anyOf": ["what", "how", "when", "where", "who", "which", "is there", "are there", "do you", "does", "can you", "could you", "can i", "do i", "will i", "would i"]
+          },
+          {
+            "label": "the team or the training",
+            "anyOf": ["team", "train*", "colleague*", "people", "manager", "boss", "course*", "learn*", "work with"]
+          }
+        ],
+        "minWords": 5
+      },
+      "modelAnswers": [
+        "How big is the team?",
+        "Is there any training for new employees?"
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s8",
+      "question": "Now ask me what happens after the interview.",
+      "hint": "Ask about the next steps, or ask when you will get an answer.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "the next steps",
+            "anyOf": ["next step*", "when will", "when can", "when do", "what happens", "hear from you", "decision", "answer", "call me", "let me know", "contact me", "next"]
+          }
+        ],
+        "minWords": 4
+      },
+      "modelAnswers": [
+        "What are the next steps?",
+        "When will I hear from you?"
+      ]
+    }
+  ]
+}

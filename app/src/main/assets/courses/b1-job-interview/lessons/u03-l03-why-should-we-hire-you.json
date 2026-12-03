@@ -1,0 +1,137 @@
+{
+  "formatVersion": 1,
+  "id": "u03-l03-why-should-we-hire-you",
+  "title": "Why should we hire you?",
+  "summary": "Say why you are the right person for the job.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "The right person for the job",
+      "lines": [
+        { "speaker": "Interviewer", "text": "Why should we hire you?" },
+        { "speaker": "Leo", "text": "I have the right experience for this job. I have worked in busy kitchens for six years." },
+        { "speaker": "Interviewer", "text": "What can you bring to our team?" },
+        { "speaker": "Leo", "text": "I work hard, and I learn fast." },
+        { "speaker": "Interviewer", "text": "What makes you different from other people?" },
+        { "speaker": "Leo", "text": "I stay calm when it is busy, and I always help my colleagues." },
+        { "speaker": "Interviewer", "text": "That is important here. Anything else?" },
+        { "speaker": "Leo", "text": "Yes. I really want this job, and I am ready to start." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "I have the right experience for this job."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "I work hard, and I learn fast."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "I stay calm when it is busy."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Leo the cook",
+      "story": "Leo is a cook. He has worked in restaurants for six years. He started as a kitchen helper, and now he is a cook in a busy Italian restaurant. On Saturdays the restaurant is full all day. Leo never gets angry, and he always stays calm. Last year a new cook joined the kitchen, and Leo trained him. The owner says that Leo is the best worker in the kitchen.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is Leo's job?",
+          "check": { "keywordGroups": [ { "label": "his job", "anyOf": ["cook", "chef"] } ] },
+          "modelAnswers": ["He is a cook."]
+        },
+        {
+          "id": "q2",
+          "question": "How long has he worked in restaurants?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["six"] } ] },
+          "modelAnswers": ["He has worked in restaurants for six years."]
+        },
+        {
+          "id": "q3",
+          "question": "What was his first job?",
+          "check": { "keywordGroups": [ { "label": "his first job", "anyOf": ["helper", "help*"] } ] },
+          "modelAnswers": ["He was a kitchen helper."]
+        },
+        {
+          "id": "q4",
+          "question": "What kind of restaurant does he work in?",
+          "check": { "keywordGroups": [ { "label": "the kind of restaurant", "anyOf": ["italian", "busy"] } ] },
+          "modelAnswers": ["He works in an Italian restaurant."]
+        },
+        {
+          "id": "q5",
+          "question": "When is the restaurant full all day?",
+          "check": { "keywordGroups": [ { "label": "the day", "anyOf": ["saturday", "saturdays"] } ] },
+          "modelAnswers": ["On Saturdays."]
+        },
+        {
+          "id": "q6",
+          "question": "Does Leo get angry?",
+          "check": { "keywordGroups": [ { "label": "the answer", "anyOf": ["no", "never", "not", "calm"] } ] },
+          "modelAnswers": ["No, he never gets angry."]
+        },
+        {
+          "id": "q7",
+          "question": "Who did Leo train?",
+          "check": { "keywordGroups": [ { "label": "the person", "anyOf": ["cook", "new"] } ] },
+          "modelAnswers": ["He trained a new cook."]
+        },
+        {
+          "id": "q8",
+          "question": "What does the owner say about Leo?",
+          "check": { "keywordGroups": [ { "label": "what the owner says", "anyOf": ["best"] } ] },
+          "modelAnswers": ["The owner says that Leo is the best worker in the kitchen."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "Why should we hire you?",
+      "hint": "Give two reasons: your experience and one strong point.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "your experience or skills",
+            "anyOf": ["experience", "skill*", "i have worked", "i worked", "i know", "years", "i have", "i can", "i studied", "i learned"]
+          },
+          {
+            "label": "a strong point",
+            "anyOf": ["i am", "i work", "i learn", "i stay", "i always", "i like", "i enjoy", "i want", "i love", "hard", "fast", "quickly", "good at", "motivated", "reliable"]
+          }
+        ],
+        "minGroups": 1,
+        "minWords": 10
+      },
+      "modelAnswers": [
+        "I have the right experience for this job. I work hard, and I learn fast.",
+        "You should hire me because I am reliable, and I have five years of experience."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "What can you bring to our team?",
+      "hint": "Talk about how you work with other people.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "what you bring",
+            "anyOf": ["i can", "i am", "i work", "i help", "i always", "i bring", "i will", "i like", "i have", "i learn", "i stay", "i enjoy"]
+          }
+        ],
+        "minWords": 7
+      },
+      "modelAnswers": [
+        "I stay calm when it is busy, and I always help my colleagues.",
+        "I can bring new ideas, and I work well with other people."
+      ]
+    }
+  ]
+}

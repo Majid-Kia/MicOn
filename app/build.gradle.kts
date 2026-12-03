@@ -15,8 +15,8 @@ android {
         applicationId = "com.micon.app"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 4
-        versionName = "0.4"
+        versionCode = 5
+        versionName = "0.5"
     }
 
     // Every build is signed with the same key (debug.keystore in the project

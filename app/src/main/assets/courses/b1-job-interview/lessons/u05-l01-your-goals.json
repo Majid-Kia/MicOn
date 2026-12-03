@@ -1,0 +1,136 @@
+{
+  "formatVersion": 1,
+  "id": "u05-l01-your-goals",
+  "title": "Your goals",
+  "summary": "Talk about your plans for the future.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Questions about the future",
+      "lines": [
+        { "speaker": "Interviewer", "text": "Where do you see yourself in five years?" },
+        { "speaker": "Alex", "text": "In five years, I would like to lead a small team." },
+        { "speaker": "Interviewer", "text": "What are your goals for this year?" },
+        { "speaker": "Alex", "text": "This year I want to finish my safety course and improve my English." },
+        { "speaker": "Interviewer", "text": "How will you reach your goals?" },
+        { "speaker": "Alex", "text": "I study two evenings a week, and I practice English every day." },
+        { "speaker": "Interviewer", "text": "Do you want to stay in this field?" },
+        { "speaker": "Alex", "text": "Yes, I do. I enjoy my work, and I hope to grow with the company." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "In five years, I would like to lead a small team."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "I want to improve my English."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "I hope to grow with the company."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Alex's plan",
+      "story": "Alex is an electrician. He is twenty-nine years old. He works for a building company, and he likes his job. But Alex has a plan. This year he wants to finish a safety course. Next year he wants to become a team leader. In five years, he hopes to manage big projects. Every evening he studies English for thirty minutes, because the company works with customers from other countries.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is Alex's job?",
+          "check": { "keywordGroups": [ { "label": "his job", "anyOf": ["electrician"] } ] },
+          "modelAnswers": ["He is an electrician."]
+        },
+        {
+          "id": "q2",
+          "question": "How old is he?",
+          "check": { "keywordGroups": [ { "label": "his age", "anyOf": ["twenty nine"] } ] },
+          "modelAnswers": ["He is twenty-nine years old."]
+        },
+        {
+          "id": "q3",
+          "question": "What kind of company does he work for?",
+          "check": { "keywordGroups": [ { "label": "the kind of company", "anyOf": ["building", "construction"] } ] },
+          "modelAnswers": ["He works for a building company."]
+        },
+        {
+          "id": "q4",
+          "question": "What does he want to finish this year?",
+          "check": { "keywordGroups": [ { "label": "what he wants to finish", "anyOf": ["course"] } ] },
+          "modelAnswers": ["He wants to finish a safety course."]
+        },
+        {
+          "id": "q5",
+          "question": "What does he want to become next year?",
+          "check": { "keywordGroups": [ { "label": "the job", "anyOf": ["leader"] } ] },
+          "modelAnswers": ["He wants to become a team leader."]
+        },
+        {
+          "id": "q6",
+          "question": "What does he hope to do in five years?",
+          "check": { "keywordGroups": [ { "label": "his hope", "anyOf": ["project*", "manage*"] } ] },
+          "modelAnswers": ["He hopes to manage big projects."]
+        },
+        {
+          "id": "q7",
+          "question": "What does he study every evening?",
+          "check": { "keywordGroups": [ { "label": "the subject", "anyOf": ["english"] } ] },
+          "modelAnswers": ["He studies English."]
+        },
+        {
+          "id": "q8",
+          "question": "How long does he study every evening?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["thirty", "half an hour"] } ] },
+          "modelAnswers": ["He studies for thirty minutes."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "Where do you see yourself in five years?",
+      "hint": "Start with \"In five years, I would like to\".",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "your plan",
+            "anyOf": ["i would like", "i want", "i hope", "i see myself", "i will", "i plan", "i wish", "i am going to", "my goal", "my plan", "my dream"]
+          }
+        ],
+        "minWords": 8
+      },
+      "modelAnswers": [
+        "In five years, I would like to lead a small team.",
+        "I hope to be a manager, and I want to keep learning."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "What are your goals for this year?",
+      "hint": "Name one or two goals: a course, a skill, a new job.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a goal",
+            "anyOf": ["i want", "i would like", "i hope", "i plan", "i will", "i am going to", "i need to", "i am trying", "my goal*"]
+          },
+          {
+            "label": "what it is",
+            "anyOf": ["learn*", "improve*", "finish*", "find", "get", "start*", "english", "course", "job", "skill*", "study*", "become", "pass", "speak*", "work*", "save", "grow*", "practice", "practise", "read*", "build*"]
+          }
+        ],
+        "minWords": 7
+      },
+      "modelAnswers": [
+        "This year I want to finish my safety course and improve my English.",
+        "My goal is to find a new job and learn new skills."
+      ]
+    }
+  ]
+}

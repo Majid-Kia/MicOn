@@ -11,14 +11,53 @@
       "title": "Introducing yourself",
       "lessons": [
         "u01-l01-tell-me-about-yourself",
-        "u01-l02-your-experience"
+        "u01-l02-your-experience",
+        "u01-l03-your-education"
       ]
     },
     {
       "id": "u02",
       "title": "Strengths and weaknesses",
       "lessons": [
-        "u02-l01-your-strengths"
+        "u02-l01-your-strengths",
+        "u02-l02-your-weaknesses",
+        "u02-l03-your-skills"
+      ]
+    },
+    {
+      "id": "u03",
+      "title": "Why this job?",
+      "lessons": [
+        "u03-l01-why-this-job",
+        "u03-l02-about-our-company",
+        "u03-l03-why-should-we-hire-you"
+      ]
+    },
+    {
+      "id": "u04",
+      "title": "Stories from your work",
+      "lessons": [
+        "u04-l01-a-problem-you-solved",
+        "u04-l02-working-in-a-team",
+        "u04-l03-working-under-pressure"
+      ]
+    },
+    {
+      "id": "u05",
+      "title": "Plans and practical questions",
+      "lessons": [
+        "u05-l01-your-goals",
+        "u05-l02-hours-and-start-date",
+        "u05-l03-talking-about-salary"
+      ]
+    },
+    {
+      "id": "u06",
+      "title": "The end of the interview",
+      "lessons": [
+        "u06-l01-your-questions",
+        "u06-l02-saying-goodbye",
+        "u06-l03-practice-interview"
       ]
     }
   ]

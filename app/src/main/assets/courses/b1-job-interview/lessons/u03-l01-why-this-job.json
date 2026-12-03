@@ -1,0 +1,136 @@
+{
+  "formatVersion": 1,
+  "id": "u03-l01-why-this-job",
+  "title": "Why do you want this job?",
+  "summary": "Explain why you are interested in the job.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Why this job?",
+      "lines": [
+        { "speaker": "Interviewer", "text": "Why do you want this job?" },
+        { "speaker": "Ben", "text": "I am interested in this job because I enjoy working with customers." },
+        { "speaker": "Interviewer", "text": "What do you like about the position?" },
+        { "speaker": "Ben", "text": "I like that I can use my experience and learn new things." },
+        { "speaker": "Interviewer", "text": "Why do you want to leave your current job?" },
+        { "speaker": "Ben", "text": "I like my job, but there is no chance to grow there." },
+        { "speaker": "Interviewer", "text": "And what is most important to you in a job?" },
+        { "speaker": "Ben", "text": "A good team is very important to me." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "I am interested in this job because I enjoy working with customers."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "I can use my experience and learn new things."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "A good team is very important to me."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Ben wants a change",
+      "story": "Ben works in a small phone shop. He sells phones and helps customers with problems. He has worked there for four years. Ben likes his colleagues, but he does the same things every day. He wants to learn something new. Last week he saw a job at a large technology company. The job is in customer service, and the company trains all new workers. Ben sent his application the same day.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Where does Ben work?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["shop", "store"] } ] },
+          "modelAnswers": ["He works in a small phone shop."]
+        },
+        {
+          "id": "q2",
+          "question": "What does he sell?",
+          "check": { "keywordGroups": [ { "label": "what he sells", "anyOf": ["phone*"] } ] },
+          "modelAnswers": ["He sells phones."]
+        },
+        {
+          "id": "q3",
+          "question": "How long has he worked there?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["four years", "four"] } ] },
+          "modelAnswers": ["He has worked there for four years."]
+        },
+        {
+          "id": "q4",
+          "question": "What is the problem with his job?",
+          "check": { "keywordGroups": [ { "label": "the problem", "anyOf": ["same", "every day", "boring", "nothing new"] } ] },
+          "modelAnswers": ["He does the same things every day."]
+        },
+        {
+          "id": "q5",
+          "question": "What does Ben want?",
+          "check": { "keywordGroups": [ { "label": "what he wants", "anyOf": ["learn*", "new"] } ] },
+          "modelAnswers": ["He wants to learn something new."]
+        },
+        {
+          "id": "q6",
+          "question": "Where did he see a new job?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["technology company", "company"] } ] },
+          "modelAnswers": ["At a large technology company."]
+        },
+        {
+          "id": "q7",
+          "question": "What kind of job is it?",
+          "check": { "keywordGroups": [ { "label": "the kind of job", "anyOf": ["customer service", "service"] } ] },
+          "modelAnswers": ["It is a job in customer service."]
+        },
+        {
+          "id": "q8",
+          "question": "When did Ben send his application?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["same day", "last week", "that day"] } ] },
+          "modelAnswers": ["He sent it the same day."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "Why do you want this job?",
+      "hint": "Think of a job you would like. Start with \"I am interested in this job because\".",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "why",
+            "anyOf": ["because", "i am interested", "i want", "i would like", "i like", "i enjoy", "i love", "i think", "i can", "i hope"]
+          },
+          {
+            "label": "a reason",
+            "anyOf": ["experience", "learn*", "grow*", "skill*", "customer*", "people", "team", "challenge*", "career", "company", "work*", "develop*", "help*", "opportunit*", "interest*", "enjoy*"]
+          }
+        ],
+        "minWords": 8
+      },
+      "modelAnswers": [
+        "I am interested in this job because I enjoy working with customers.",
+        "I want this job because I can use my experience and learn new things."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "What is most important to you in a job?",
+      "hint": "Name one or two things. For example: the team, learning, or good hours.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "what is important",
+            "anyOf": ["important", "i want", "i need", "i like", "i would like", "for me", "i enjoy", "i look for", "i am looking for"]
+          }
+        ],
+        "minWords": 6
+      },
+      "modelAnswers": [
+        "A good team is very important to me.",
+        "For me, it is important to learn new things and to help people."
+      ]
+    }
+  ]
+}

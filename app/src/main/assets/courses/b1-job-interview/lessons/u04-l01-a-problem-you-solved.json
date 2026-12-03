@@ -1,0 +1,148 @@
+{
+  "formatVersion": 1,
+  "id": "u04-l01-a-problem-you-solved",
+  "title": "A problem you solved",
+  "summary": "Tell a short story: the problem, what you did, and the result.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "A problem at work",
+      "lines": [
+        { "speaker": "Interviewer", "text": "Tell me about a problem you solved at work." },
+        { "speaker": "Tom", "text": "Last year, a customer got the wrong order two times." },
+        { "speaker": "Interviewer", "text": "What did you do?" },
+        { "speaker": "Tom", "text": "First, I called the customer and said sorry. Then I checked our system and found the mistake." },
+        { "speaker": "Interviewer", "text": "What was the mistake?" },
+        { "speaker": "Tom", "text": "Two products had the same number. I fixed it the same day." },
+        { "speaker": "Interviewer", "text": "And what was the result?" },
+        { "speaker": "Tom", "text": "The customer was happy, and the problem did not happen again." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "First, I called the customer and said sorry."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "Then I checked our system and found the mistake."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "The problem did not happen again."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Tom and the wrong order",
+      "story": "Tom works in the warehouse of an online shop. One day an angry customer called. She ordered a blue jacket, but she got a red one. It was the second time. Tom said sorry and promised to help. He checked the computer system and found the mistake: two jackets had the same number. Tom changed the number and sent the right jacket the same day. He also sent the customer a small gift. One week later, the customer wrote a nice email to the company.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Where does Tom work?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["warehouse", "shop", "store"] } ] },
+          "modelAnswers": ["He works in a warehouse."]
+        },
+        {
+          "id": "q2",
+          "question": "How did the customer feel when she called?",
+          "check": { "keywordGroups": [ { "label": "her feeling", "anyOf": ["angry", "upset"] } ] },
+          "modelAnswers": ["She was angry."]
+        },
+        {
+          "id": "q3",
+          "question": "What did she order?",
+          "check": { "keywordGroups": [ { "label": "what she ordered", "anyOf": ["jacket"] } ] },
+          "modelAnswers": ["She ordered a blue jacket."]
+        },
+        {
+          "id": "q4",
+          "question": "What did she get?",
+          "check": { "keywordGroups": [ { "label": "what she got", "anyOf": ["red", "wrong"] } ] },
+          "modelAnswers": ["She got a red jacket."]
+        },
+        {
+          "id": "q5",
+          "question": "What did Tom say first?",
+          "check": { "keywordGroups": [ { "label": "what he said", "anyOf": ["sorry", "apologi*"] } ] },
+          "modelAnswers": ["He said sorry."]
+        },
+        {
+          "id": "q6",
+          "question": "Where did he find the mistake?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["system", "computer"] } ] },
+          "modelAnswers": ["He found it in the computer system."]
+        },
+        {
+          "id": "q7",
+          "question": "What was the mistake?",
+          "check": { "keywordGroups": [ { "label": "the mistake", "anyOf": ["same number", "number"] } ] },
+          "modelAnswers": ["Two jackets had the same number."]
+        },
+        {
+          "id": "q8",
+          "question": "What did Tom send with the jacket?",
+          "check": { "keywordGroups": [ { "label": "what he sent", "anyOf": ["gift", "present"] } ] },
+          "modelAnswers": ["He sent a small gift."]
+        },
+        {
+          "id": "q9",
+          "question": "What did the customer write one week later?",
+          "check": { "keywordGroups": [ { "label": "what she wrote", "anyOf": ["email", "e mail", "mail", "message"] } ] },
+          "modelAnswers": ["She wrote a nice email."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "Tell me about a problem you had at work. What happened?",
+      "hint": "Say when it happened and what the problem was. One or two sentences.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "when or where",
+            "anyOf": ["last", "one day", "once", "in my job", "at work", "at school", "at university", "ago", "when i", "yesterday", "this year"]
+          },
+          {
+            "label": "the problem",
+            "anyOf": ["problem", "mistake", "wrong", "late", "angry", "upset", "broke*", "lost", "did not", "was not", "could not", "difficult", "error", "complain*", "stopped", "missing", "not work*"]
+          }
+        ],
+        "minGroups": 1,
+        "minWords": 8
+      },
+      "modelAnswers": [
+        "Last year, a customer got the wrong order two times.",
+        "In my last job, our computer system stopped, and we could not work."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "What did you do, and what was the result?",
+      "hint": "Use \"First\", \"Then\", and \"In the end\".",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "what you did",
+            "anyOf": ["i called", "i checked", "i fixed", "i helped", "i asked", "i talked", "i found", "i told", "i wrote", "i changed", "i sent", "i made", "i went", "i said", "i explained", "i solved", "i worked", "i spoke", "i did", "i tried", "i looked", "i gave", "i started", "i decided", "i learned", "i organized", "i organised", "i repaired", "i cleaned", "i listened", "i took"]
+          },
+          {
+            "label": "the result",
+            "anyOf": ["in the end", "result", "happy", "solved", "finally", "after that", "again", "on time", "so", "thanked", "better", "finished", "satisfied", "fine", "ok", "okay"]
+          }
+        ],
+        "minGroups": 1,
+        "minWords": 10
+      },
+      "modelAnswers": [
+        "First, I called the customer and said sorry. Then I fixed the mistake, and the customer was happy.",
+        "I checked the system and found the mistake. In the end, the problem did not happen again."
+      ]
+    }
+  ]
+}

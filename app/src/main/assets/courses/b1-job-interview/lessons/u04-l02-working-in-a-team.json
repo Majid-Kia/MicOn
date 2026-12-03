@@ -1,0 +1,142 @@
+{
+  "formatVersion": 1,
+  "id": "u04-l02-working-in-a-team",
+  "title": "Working in a team",
+  "summary": "Talk about teamwork and what you do when people do not agree.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Questions about teamwork",
+      "lines": [
+        { "speaker": "Interviewer", "text": "Do you prefer to work alone or in a team?" },
+        { "speaker": "Nina", "text": "I enjoy both, but I prefer working in a team." },
+        { "speaker": "Interviewer", "text": "Why is that?" },
+        { "speaker": "Nina", "text": "Because we can share ideas and help each other." },
+        { "speaker": "Interviewer", "text": "Tell me about a time you worked in a team." },
+        { "speaker": "Nina", "text": "Last winter, many nurses were sick. We changed our plan together, and everyone took an extra shift." },
+        { "speaker": "Interviewer", "text": "What do you do when you do not agree with a colleague?" },
+        { "speaker": "Nina", "text": "I listen first. Then I explain my idea, and we look for a solution together." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "I prefer working in a team."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "We can share ideas and help each other."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "We look for a solution together."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Nina's team",
+      "story": "Nina is a nurse in a city hospital. There are eight nurses in her team. They work in three shifts: morning, evening, and night. Last winter, three nurses were sick at the same time. The team had a meeting and made a new plan. Everyone took one extra shift each week. It was hard work, but nobody complained. After one month, the sick nurses came back. The head nurse thanked the team and bought a cake for everyone.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is Nina's job?",
+          "check": { "keywordGroups": [ { "label": "her job", "anyOf": ["nurse"] } ] },
+          "modelAnswers": ["She is a nurse."]
+        },
+        {
+          "id": "q2",
+          "question": "Where does she work?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["hospital"] } ] },
+          "modelAnswers": ["She works in a city hospital."]
+        },
+        {
+          "id": "q3",
+          "question": "How many nurses are in her team?",
+          "check": { "keywordGroups": [ { "label": "the number", "anyOf": ["eight"] } ] },
+          "modelAnswers": ["There are eight nurses in her team."]
+        },
+        {
+          "id": "q4",
+          "question": "How many shifts are there?",
+          "check": { "keywordGroups": [ { "label": "the number", "anyOf": ["three"] } ] },
+          "modelAnswers": ["There are three shifts."]
+        },
+        {
+          "id": "q5",
+          "question": "What happened last winter?",
+          "check": { "keywordGroups": [ { "label": "what happened", "anyOf": ["sick", "ill"] } ] },
+          "modelAnswers": ["Three nurses were sick."]
+        },
+        {
+          "id": "q6",
+          "question": "What did the team make at the meeting?",
+          "check": { "keywordGroups": [ { "label": "what they made", "anyOf": ["plan"] } ] },
+          "modelAnswers": ["They made a new plan."]
+        },
+        {
+          "id": "q7",
+          "question": "What did everyone take each week?",
+          "check": { "keywordGroups": [ { "label": "what they took", "anyOf": ["shift", "extra"] } ] },
+          "modelAnswers": ["Everyone took one extra shift."]
+        },
+        {
+          "id": "q8",
+          "question": "When did the sick nurses come back?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["one month", "a month"] } ] },
+          "modelAnswers": ["They came back after one month."]
+        },
+        {
+          "id": "q9",
+          "question": "What did the head nurse buy?",
+          "check": { "keywordGroups": [ { "label": "what she bought", "anyOf": ["cake"] } ] },
+          "modelAnswers": ["She bought a cake."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "Do you prefer to work alone or in a team?",
+      "hint": "Choose one and say why. Use \"because\".",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "your choice",
+            "anyOf": ["team", "alone", "both", "together", "with other*", "with people", "by myself", "on my own"]
+          },
+          {
+            "label": "a reason",
+            "anyOf": ["because", "so", "i can", "we can", "i like", "i enjoy", "it is"]
+          }
+        ],
+        "minWords": 8
+      },
+      "modelAnswers": [
+        "I prefer working in a team because we can share ideas and help each other.",
+        "I like to work alone because I can focus better."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "What do you do when you do not agree with a colleague?",
+      "hint": "Say two steps. For example: listen, explain, find a solution.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "what you do",
+            "anyOf": ["i listen", "i talk", "i explain", "i ask", "i try", "i tell", "i say", "i speak", "i discuss", "i stay", "i look", "i think", "i respect", "we talk", "we look", "we discuss", "we find", "we try"]
+          }
+        ],
+        "minWords": 8
+      },
+      "modelAnswers": [
+        "I listen first. Then I explain my idea, and we look for a solution together.",
+        "I stay calm, and I talk to my colleague about the problem."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "formatVersion": 1,
+  "id": "u06-l03-practice-interview",
+  "title": "Practice interview",
+  "summary": "A full interview with ten questions from the whole course.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Before you start",
+      "lines": [
+        { "speaker": "Interviewer", "text": "Welcome to your practice interview. I will ask you ten questions." },
+        { "speaker": "Interviewer", "text": "Take your time, and answer in full sentences. Let's begin." }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s2",
+      "question": "Good morning. Thank you for coming in today. How are you?",
+      "hint": "Say hello, say how you are, and say thank you.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a greeting",
+            "anyOf": ["fine", "good", "well", "great", "okay", "ok", "thank you", "thanks", "hello", "nervous", "happy", "not bad"]
+          }
+        ],
+        "minWords": 3
+      },
+      "modelAnswers": [
+        "Good morning. I am fine, thank you.",
+        "I am very well. Thank you for inviting me."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s3",
+      "question": "Can you tell me about yourself?",
+      "hint": "Say your name, your job, and how much experience you have.",
+      "check": {
+        "keywordGroups": [
+          { "label": "your name", "anyOf": ["my name is", "i am"] },
+          { "label": "your job", "anyOf": ["i work", "i am working", "my job", "i am a", "i am an", "i study", "student"] },
+          { "label": "your experience", "anyOf": ["experience", "year*", "month*", "worked", "have been working"] }
+        ],
+        "minGroups": 2,
+        "minWords": 10
+      },
+      "modelAnswers": [
+        "My name is Lena Novak, and I work as a sales assistant. I have three years of experience in a clothing shop.",
+        "I am a receptionist, and I have worked at a hotel for two years."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s4",
+      "question": "What are your strengths?",
+      "hint": "Name one or two strengths, and give a short example if you can.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a strength",
+            "anyOf": ["i am good at", "i am", "my strength*", "i can", "i work well", "i work hard", "i learn", "i have"]
+          }
+        ],
+        "minWords": 6
+      },
+      "modelAnswers": [
+        "I am organized, and I am good at working with people.",
+        "My strengths are teamwork and solving problems."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s5",
+      "question": "What is your biggest weakness, and what are you doing about it?",
+      "hint": "Name a small weakness. Then say what you do to improve.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a weakness",
+            "anyOf": ["sometimes", "weakness*", "i am not", "i do not", "i can not", "i find it", "difficult", "hard for me", "nervous", "too much", "too many", "too fast", "too slow", "i am too", "i need to", "problem", "shy"]
+          },
+          {
+            "label": "what you do about it",
+            "anyOf": ["i am working on", "i am learning", "i am taking", "i am trying", "i am practicing", "i am practising", "i practice", "i practise", "i try", "i joined", "i started", "i set", "i use", "i make", "i ask", "i plan", "i take", "now i", "but i"]
+          }
+        ],
+        "minGroups": 1,
+        "minWords": 10
+      },
+      "modelAnswers": [
+        "Sometimes I get nervous when I speak in front of a group. I am working on it, and I practice every week.",
+        "I sometimes take too much time to check my work. Now I set a time limit for each task."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "Why do you want this job?",
+      "hint": "Give one or two reasons. Use \"because\".",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "why",
+            "anyOf": ["because", "i am interested", "i want", "i would like", "i like", "i enjoy", "i love", "i think", "i can", "i hope"]
+          },
+          {
+            "label": "a reason",
+            "anyOf": ["experience", "learn*", "grow*", "skill*", "customer*", "people", "team", "challenge*", "career", "company", "work*", "develop*", "help*", "opportunit*", "interest*", "enjoy*"]
+          }
+        ],
+        "minWords": 8
+      },
+      "modelAnswers": [
+        "I am interested in this job because I enjoy working with customers.",
+        "I want this job because I can use my experience and learn new things."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "Tell me about a problem you solved at work.",
+      "hint": "Say the problem, what you did, and the result.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "the problem",
+            "anyOf": ["problem", "mistake", "wrong", "late", "angry", "upset", "broke*", "lost", "did not", "was not", "could not", "difficult", "error", "complain*", "stopped", "missing", "not work*"]
+          },
+          {
+            "label": "what you did",
+            "anyOf": ["i called", "i checked", "i fixed", "i helped", "i asked", "i talked", "i found", "i told", "i wrote", "i changed", "i sent", "i made", "i went", "i said", "i explained", "i solved", "i worked", "i spoke", "i did", "i tried", "i looked", "i gave", "i started", "i decided", "i learned", "i organized", "i organised", "i repaired", "i cleaned", "i listened", "i took"]
+          },
+          {
+            "label": "the result",
+            "anyOf": ["in the end", "result", "happy", "solved", "finally", "after that", "again", "on time", "so", "thanked", "better", "finished", "satisfied", "fine", "ok", "okay"]
+          }
+        ],
+        "minGroups": 2,
+        "minWords": 12
+      },
+      "modelAnswers": [
+        "Last year, a customer got the wrong order. I checked our system and fixed the mistake, and the customer was happy.",
+        "Our computer system stopped one day. I called the support team, and in the end we finished our work on time."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s8",
+      "question": "Where do you see yourself in five years?",
+      "hint": "Start with \"In five years, I would like to\".",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "your plan",
+            "anyOf": ["i would like", "i want", "i hope", "i see myself", "i will", "i plan", "i wish", "i am going to", "my goal", "my plan", "my dream"]
+          }
+        ],
+        "minWords": 8
+      },
+      "modelAnswers": [
+        "In five years, I would like to lead a small team.",
+        "I hope to be a manager, and I want to keep learning."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s9",
+      "question": "When can you start?",
+      "hint": "Give a date or a time.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "when",
+            "anyOf": ["i can start", "i could start", "i am available", "immediately", "right away", "tomorrow", "next", "week*", "month*", "notice", "now", "soon", "as soon as", "monday", "first"]
+          }
+        ],
+        "minWords": 4
+      },
+      "modelAnswers": [
+        "I can start on the first of next month.",
+        "I need to give two weeks' notice, so I can start in three weeks."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s10",
+      "question": "Do you have any questions for me?",
+      "hint": "Ask one question about the job, the team, or the next steps.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a question",
+            "anyOf": ["what", "how", "when", "where", "who", "which", "is there", "are there", "do you", "does", "can you", "could you", "can i", "do i", "will i", "would i"]
+          }
+        ],
+        "minWords": 5
+      },
+      "modelAnswers": [
+        "Yes. What does a normal day in this job look like?",
+        "Is there any training for new employees?"
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s11",
+      "question": "Thank you for coming today. We will contact you next week. Goodbye!",
+      "hint": "Say thank you and goodbye.",
+      "check": {
+        "keywordGroups": [
+          { "label": "thank you", "anyOf": ["thank you", "thanks"] },
+          {
+            "label": "a goodbye",
+            "anyOf": ["goodbye", "good bye", "bye", "look forward", "looking forward", "nice day", "good day", "see you", "nice to meet", "pleasure", "hear from you", "take care"]
+          }
+        ],
+        "minGroups": 1,
+        "minWords": 5
+      },
+      "modelAnswers": [
+        "Thank you for your time. I look forward to hearing from you. Goodbye.",
+        "Thank you very much. It was nice to meet you. Goodbye."
+      ]
+    }
+  ]
+}

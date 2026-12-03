@@ -1,0 +1,132 @@
+{
+  "formatVersion": 1,
+  "id": "u03-l02-about-our-company",
+  "title": "What do you know about us?",
+  "summary": "Show that you know the company.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Questions about the company",
+      "lines": [
+        { "speaker": "Interviewer", "text": "What do you know about our company?" },
+        { "speaker": "Maria", "text": "I know that you make furniture, and that you have twenty shops in this country." },
+        { "speaker": "Interviewer", "text": "That's right. How did you hear about this job?" },
+        { "speaker": "Maria", "text": "I saw the job on your website." },
+        { "speaker": "Interviewer", "text": "And why would you like to work for us?" },
+        { "speaker": "Maria", "text": "Your company has a good name, and your products are high quality." },
+        { "speaker": "Interviewer", "text": "Have you ever been to one of our shops?" },
+        { "speaker": "Maria", "text": "Yes, I have. I bought my desk there, and the service was excellent." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "I saw the job on your website."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "Your company has a good name."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "The service was excellent."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Maria gets ready",
+      "story": "Maria has an interview on Friday. The company makes furniture and has twenty shops. Before the interview, Maria wants to learn about the company. On Monday she reads the company's website. She learns that the company started forty years ago. On Tuesday she visits one of the shops and talks to a worker there. She writes down three questions for the interviewer. Now she feels ready.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "When is Maria's interview?",
+          "check": { "keywordGroups": [ { "label": "the day", "anyOf": ["friday"] } ] },
+          "modelAnswers": ["It is on Friday."]
+        },
+        {
+          "id": "q2",
+          "question": "What does the company make?",
+          "check": { "keywordGroups": [ { "label": "the product", "anyOf": ["furniture"] } ] },
+          "modelAnswers": ["It makes furniture."]
+        },
+        {
+          "id": "q3",
+          "question": "How many shops does it have?",
+          "check": { "keywordGroups": [ { "label": "the number", "anyOf": ["twenty"] } ] },
+          "modelAnswers": ["It has twenty shops."]
+        },
+        {
+          "id": "q4",
+          "question": "What does Maria read on Monday?",
+          "check": { "keywordGroups": [ { "label": "what she reads", "anyOf": ["website", "web site", "site"] } ] },
+          "modelAnswers": ["She reads the company's website."]
+        },
+        {
+          "id": "q5",
+          "question": "When did the company start?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["forty"] } ] },
+          "modelAnswers": ["It started forty years ago."]
+        },
+        {
+          "id": "q6",
+          "question": "What does she do on Tuesday?",
+          "check": { "keywordGroups": [ { "label": "what she does", "anyOf": ["shop*", "store*", "visit*", "talk*"] } ] },
+          "modelAnswers": ["She visits one of the shops."]
+        },
+        {
+          "id": "q7",
+          "question": "How many questions does she write down?",
+          "check": { "keywordGroups": [ { "label": "the number", "anyOf": ["three"] } ] },
+          "modelAnswers": ["She writes down three questions."]
+        },
+        {
+          "id": "q8",
+          "question": "How does Maria feel now?",
+          "check": { "keywordGroups": [ { "label": "her feeling", "anyOf": ["ready", "prepared"] } ] },
+          "modelAnswers": ["She feels ready."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "What do you know about our company?",
+      "hint": "Think of a company you would like to work for. Say what it makes or does.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "what you know",
+            "anyOf": ["i know", "i read", "i saw", "i heard", "i learned", "you make", "you sell", "you have", "you are", "you offer", "you work", "you help", "your company", "the company", "it is", "it makes", "it sells", "it has"]
+          }
+        ],
+        "minWords": 8
+      },
+      "modelAnswers": [
+        "I know that you make furniture, and that you have twenty shops in this country.",
+        "I read on your website that your company sells software to schools."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "How did you hear about this job?",
+      "hint": "Say where you saw it: a website, a friend, an advertisement.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "where you heard about it",
+            "anyOf": ["website", "web site", "internet", "online", "friend*", "advertisement", "ad", "newspaper", "colleague", "social media", "email", "job site", "told me", "i saw", "i found", "i heard", "i read"]
+          }
+        ],
+        "minWords": 5
+      },
+      "modelAnswers": [
+        "I saw the job on your website.",
+        "A friend told me about this job."
+      ]
+    }
+  ]
+}

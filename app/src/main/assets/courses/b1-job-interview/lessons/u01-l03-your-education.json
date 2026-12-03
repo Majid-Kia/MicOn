@@ -1,0 +1,138 @@
+{
+  "formatVersion": 1,
+  "id": "u01-l03-your-education",
+  "title": "Your education and training",
+  "summary": "Say what you studied and which courses you have done.",
+  "steps": [
+    {
+      "type": "listen",
+      "id": "s1",
+      "title": "Questions about your education",
+      "lines": [
+        { "speaker": "Interviewer", "text": "Can you tell me about your education?" },
+        { "speaker": "Daniel", "text": "Yes. I studied computer science at a technical college. I finished my studies three years ago." },
+        { "speaker": "Interviewer", "text": "Did you do any training after that?" },
+        { "speaker": "Daniel", "text": "Yes, I did an online course in network security last year." },
+        { "speaker": "Interviewer", "text": "Why did you choose that course?" },
+        { "speaker": "Daniel", "text": "Because I wanted to learn more about keeping data safe." },
+        { "speaker": "Interviewer", "text": "Are you learning anything at the moment?" },
+        { "speaker": "Daniel", "text": "Yes, I am taking an English course twice a week." }
+      ]
+    },
+    {
+      "type": "repeat",
+      "id": "s2",
+      "text": "I studied computer science at a technical college."
+    },
+    {
+      "type": "repeat",
+      "id": "s3",
+      "text": "I finished my studies three years ago."
+    },
+    {
+      "type": "repeat",
+      "id": "s4",
+      "text": "I am taking an English course twice a week."
+    },
+    {
+      "type": "miniStory",
+      "id": "s5",
+      "title": "Daniel's studies",
+      "story": "Daniel is from a small town. After school, he studied computer science at a technical college. His studies took three years. His favorite subject was programming. After college, he got a job in computer support. Last year he did an online course in network security. The course took six months, and he studied in the evenings. Now he has a certificate, and he wants a better job.",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Where is Daniel from?",
+          "check": { "keywordGroups": [ { "label": "the place", "anyOf": ["town"] } ] },
+          "modelAnswers": ["He is from a small town."]
+        },
+        {
+          "id": "q2",
+          "question": "What did he study?",
+          "check": { "keywordGroups": [ { "label": "the subject", "anyOf": ["computer science", "computer*"] } ] },
+          "modelAnswers": ["He studied computer science."]
+        },
+        {
+          "id": "q3",
+          "question": "How long did his studies take?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["three years"] } ] },
+          "modelAnswers": ["They took three years."]
+        },
+        {
+          "id": "q4",
+          "question": "What was his favorite subject?",
+          "check": { "keywordGroups": [ { "label": "the subject", "anyOf": ["programming"] } ] },
+          "modelAnswers": ["His favorite subject was programming."]
+        },
+        {
+          "id": "q5",
+          "question": "What job did he get after college?",
+          "check": { "keywordGroups": [ { "label": "the job", "anyOf": ["support", "computer*"] } ] },
+          "modelAnswers": ["He got a job in computer support."]
+        },
+        {
+          "id": "q6",
+          "question": "What course did he do last year?",
+          "check": { "keywordGroups": [ { "label": "the course", "anyOf": ["network security", "security", "online course"] } ] },
+          "modelAnswers": ["He did an online course in network security."]
+        },
+        {
+          "id": "q7",
+          "question": "How long was the course?",
+          "check": { "keywordGroups": [ { "label": "the time", "anyOf": ["six months"] } ] },
+          "modelAnswers": ["It took six months."]
+        },
+        {
+          "id": "q8",
+          "question": "When did he study?",
+          "check": { "keywordGroups": [ { "label": "the time of day", "anyOf": ["evening*"] } ] },
+          "modelAnswers": ["He studied in the evenings."]
+        },
+        {
+          "id": "q9",
+          "question": "What does Daniel want now?",
+          "check": { "keywordGroups": [ { "label": "what he wants", "anyOf": ["better job", "new job", "job"] } ] },
+          "modelAnswers": ["He wants a better job."]
+        }
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s6",
+      "question": "What did you study?",
+      "hint": "Say what you studied and where. If you did not study after school, talk about your school or a course.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "your studies",
+            "anyOf": ["i studied", "i study", "i am studying", "i went to", "i finished", "i graduated", "i have a degree", "my degree", "i did", "i learned", "i have a"]
+          }
+        ],
+        "minWords": 6
+      },
+      "modelAnswers": [
+        "I studied computer science at a technical college.",
+        "I finished high school, and then I did a course in sales."
+      ]
+    },
+    {
+      "type": "answer",
+      "id": "s7",
+      "question": "Have you done any courses or training?",
+      "hint": "Name one course. Say when you did it or what you learned.",
+      "check": {
+        "keywordGroups": [
+          {
+            "label": "a course or training",
+            "anyOf": ["course*", "training", "certificate*", "class*", "workshop*", "lesson*", "learn*", "studied", "study*"]
+          }
+        ],
+        "minWords": 7
+      },
+      "modelAnswers": [
+        "Yes, I did an online course in network security last year.",
+        "I am taking an English course twice a week."
+      ]
+    }
+  ]
+}
