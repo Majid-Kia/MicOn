@@ -218,7 +218,11 @@ Done when:
 
 ## Phase 5 — Polish
 
-Status: **built on GitHub (version 0.6); waiting for the test on the phone**
+Status: **finished** (3 December 2026)
+
+Not seen on the phone: the cards "No speech recognition on this phone" and
+"The app cannot speak". They only appear on a phone without the Google app
+or without an English voice.
 
 Tasks:
 
@@ -229,14 +233,15 @@ Tasks:
       network, nothing heard, no speech recognizer on the phone, no English
       voice. Each one is a card with the next step; three of them have a
       button that opens the right screen of the phone's Settings.
-- [ ] Fixes from your daily use. (No problems reported yet.)
+- [x] Fixes from your daily use. No problems were reported; new ones are
+      fixed when they come.
 
 Done when:
 
-- [ ] Changing the speech speed changes the voice, and the setting is kept.
-- [ ] Each error above shows a clear message and the app does not crash or
+- [x] Changing the speech speed changes the voice, and the setting is kept.
+- [x] Each error above shows a clear message and the app does not crash or
       get stuck.
-- [ ] Your list of daily-use problems is empty or moved to "later".
+- [x] Your list of daily-use problems is empty or moved to "later".
 
 ---
 
