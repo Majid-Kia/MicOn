@@ -154,22 +154,39 @@ Done when:
 
 ## Phase 3 — Content
 
-Status: **waiting for the lesson texts.** Three example lessons exist, written by Claude.
+Status: **built on GitHub (version 0.5); waiting for you to play the lessons**
 
-The full B1 job interview course as JSON.
+The full B1 job interview course as JSON. You decided on 3 December 2026
+that Claude writes all the lesson texts. All texts are original.
+
+The course (6 units, 18 lessons):
+
+| Unit | Lessons |
+|---|---|
+| 1. Introducing yourself | Tell me about yourself · Your experience · Your education and training |
+| 2. Strengths and weaknesses | Your strengths · Your weaknesses · Your skills |
+| 3. Why this job? | Why do you want this job? · What do you know about us? · Why should we hire you? |
+| 4. Stories from your work | A problem you solved · Working in a team · Working under pressure |
+| 5. Plans and practical questions | Your goals · Hours and start date · Talking about salary |
+| 6. The end of the interview | Your questions · Saying thank you and goodbye · Practice interview |
+
+Every lesson has the same parts: a dialogue to listen to, three sentences
+to repeat, a short story with easy questions, and two or three interview
+questions to answer in your own words. The last lesson is different: it is
+a full interview with ten questions.
 
 Tasks:
 
-- [ ] You provide the lesson texts.
-- [ ] Agree on the list of units and lessons.
-- [ ] Turn the texts into JSON files (`course.json` + lesson files).
+- [x] Claude writes the lesson texts (instead of "you provide the texts").
+- [x] Turn the texts into JSON files (`course.json` + lesson files).
 - [x] Unit test that validates every lesson file (done in Phase 2:
       `CourseContentTest`).
+- [ ] You check the list of units and lessons, and say what to change.
 - [ ] Tune keyword checks with the results of your real tests.
 
 Done when:
 
-- [ ] All lessons are in the assets and the validation test passes.
+- [x] All lessons are in the assets and the validation test passes.
 - [ ] You have played every lesson once on the phone.
 - [ ] Answers that were marked wrong but were correct are fixed.
 
@@ -177,9 +194,9 @@ Done when:
 
 ## Phase 4 — Structure and progress
 
-Status: **built on GitHub (version 0.4); waiting for the test on the phone**
+Status: **finished** (3 December 2026)
 
-Done before Phase 3, because Phase 3 waits for the lesson texts.
+Done before Phase 3, because Phase 3 was waiting for the lesson texts.
 
 Tasks:
 
@@ -191,11 +208,11 @@ Tasks:
 
 Done when:
 
-- [ ] The home screen shows all units and lessons in order.
-- [ ] Only the first lesson is open on a fresh install.
-- [ ] Finishing a lesson unlocks the next one.
-- [ ] A locked lesson cannot be opened.
-- [ ] Progress is still there after closing and reopening the app.
+- [x] The home screen shows all units and lessons in order.
+- [x] Only the first lesson is open on a fresh install.
+- [x] Finishing a lesson unlocks the next one.
+- [x] A locked lesson cannot be opened.
+- [x] Progress is still there after closing and reopening the app.
 
 ---
 
