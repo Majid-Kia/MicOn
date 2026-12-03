@@ -7,8 +7,13 @@ import kotlinx.coroutines.flow.Flow
  * implementation is in the app module.
  */
 interface TextSpeaker {
-    /** Speaks [text]. Returns when the speech is finished or was stopped. */
-    suspend fun speak(text: String, options: SpeakOptions = SpeakOptions())
+    /**
+     * Speaks [text] and waits until the speech is finished.
+     *
+     * @return true if the text was spoken to the end; false if it could not
+     * be spoken (no voice on the phone) or was stopped.
+     */
+    suspend fun speak(text: String, options: SpeakOptions = SpeakOptions()): Boolean
 
     /** Stops the speech at once. */
     fun stop()
@@ -44,7 +49,8 @@ sealed interface SpeechEvent {
     /** The possible transcripts, best guess first. */
     data class Final(val alternatives: List<String>) : SpeechEvent
 
-    data class Error(val error: SpeechError) : SpeechEvent
+    /** [detail] is technical information for finding problems, for example an error code. */
+    data class Error(val error: SpeechError, val detail: String? = null) : SpeechEvent
 }
 
 enum class SpeechError {

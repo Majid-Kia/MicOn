@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- The microphone. Android also asks the user in a dialog the first time. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Since Android 11 an app must say which other apps' services it wants to
+         find: here the speech recognizer and the text-to-speech engine. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
+        android:name=".MicOnApp"
         android:allowBackup="false"
         android:label="@string/app_name"
         android:supportsRtl="true"
