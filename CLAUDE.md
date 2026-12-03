@@ -26,8 +26,8 @@ personal test build for the owner's phone (Android 10). No Play Store.
   the phone's browser and installs it. There is no Android Studio and no
   USB connection, so there are no live logs from the phone: errors must be
   shown on the screen.
-- The repository is private. Reading the build result from here needs
-  GitHub authentication; ask the owner before using stored credentials.
+- The repository is public. The build result can be read from here without
+  a login: the GitHub API for the run status, and `build.log` on the release.
 - All builds are signed with `debug.keystore` (a test key in the repo, not
   a secret), so a new APK installs over the old one and keeps its data.
 

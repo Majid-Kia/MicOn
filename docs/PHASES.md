@@ -48,22 +48,18 @@ Tasks:
 - [x] Create the project skeleton: Gradle wrapper, version list, `.gitignore`,
       `:domain` with one small test, `:app` with one screen that shows "MicOn".
 - [x] Set up the build on GitHub (`.github/workflows/build.yml`).
-- [ ] The build on GitHub succeeds.
+- [x] The build on GitHub succeeds.
 - [ ] Install the empty app on the phone.
 
 Done when:
 
 - [x] `gradlew -p domain test` passes on the dev server.
-- [ ] The build on GitHub is green and `MicOn.apk` is on the Releases page.
+- [x] The build on GitHub is green and `MicOn.apk` is on the Releases page.
 - [ ] The app opens on the phone and shows "MicOn".
 
 ### Installing the app on the phone
 
-One time:
-
-1. Open the Chrome browser on the phone and sign in to github.com with the
-   account that owns the repository. (The repository is private, so the
-   download only works when you are signed in.)
+The repository is public, so the phone needs no GitHub account.
 
 Every new build:
 
@@ -86,7 +82,6 @@ finished, a red cross means it failed.
 - [ ] The Releases page shows "Build OK" and a file `MicOn.apk`.
 - [ ] The app installs and opens on the phone.
 - [ ] The screen shows the word "MicOn" in the middle.
-
 
 ---
 
