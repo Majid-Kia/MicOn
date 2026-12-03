@@ -118,8 +118,8 @@ All three are in `:domain`. The UI uses only these.
 
 ```kotlin
 interface TextSpeaker {
-    /** Speaks the text. Returns when the speech is finished. */
-    suspend fun speak(text: String, options: SpeakOptions = SpeakOptions())
+    /** Speaks the text and waits. True if it was spoken to the end. */
+    suspend fun speak(text: String, options: SpeakOptions = SpeakOptions()): Boolean
     fun stop()
 }
 
@@ -133,7 +133,7 @@ sealed interface SpeechEvent {
     data object Ready : SpeechEvent                       // microphone is open
     data class Partial(val text: String) : SpeechEvent    // live text while speaking
     data class Final(val alternatives: List<String>) : SpeechEvent
-    data class Error(val error: SpeechError) : SpeechEvent
+    data class Error(val error: SpeechError, val detail: String? = null) : SpeechEvent
 }
 
 enum class SpeechError { NOTHING_HEARD, NO_PERMISSION, NO_NETWORK, UNAVAILABLE, BUSY, OTHER }
@@ -222,12 +222,14 @@ The test phone has **Android 10** (API 29). This decides what is possible.
 
 - Uses `android.speech.SpeechRecognizer`. On most phones the Google app
   provides this service.
-- Android 12 and newer: use the on-device recognizer when the phone has one.
-- Android 8 to 11 (the test phone): there is no separate on-device
-  recognizer. The app asks the normal recognizer to **prefer offline**
-  recognition. This works without internet only if the English offline
-  speech pack is downloaded in the Google app. If not, recognition uses the
-  internet.
+- The app asks the recognizer to **prefer offline** recognition (on the
+  phone). This works without internet only if the English offline speech
+  pack is downloaded in the Google app.
+- If offline recognition fails before the user has spoken, the app starts
+  listening again without that wish, and the recognizer uses the internet.
+  It then stays in that mode until the app is restarted.
+- Android 12 and newer also have a separate on-device recognizer. The app
+  does not use it yet: it cannot be tested on the Android 10 test phone.
 - The app itself does not need the internet permission. The recognition
   service makes its own connection.
 - The recognizer's error codes are mapped to `SpeechError`.

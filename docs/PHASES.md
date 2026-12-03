@@ -34,7 +34,7 @@ failed build does not replace the last working APK.
 
 ## Phase 0 — Setup
 
-Status: **in progress**
+Status: **finished** (3 December 2026)
 
 Tasks:
 
@@ -49,13 +49,13 @@ Tasks:
       `:domain` with one small test, `:app` with one screen that shows "MicOn".
 - [x] Set up the build on GitHub (`.github/workflows/build.yml`).
 - [x] The build on GitHub succeeds.
-- [ ] Install the empty app on the phone.
+- [x] Install the empty app on the phone.
 
 Done when:
 
 - [x] `gradlew -p domain test` passes on the dev server.
 - [x] The build on GitHub is green and `MicOn.apk` is on the Releases page.
-- [ ] The app opens on the phone and shows "MicOn".
+- [x] The app opens on the phone and shows "MicOn".
 
 ### Installing the app on the phone
 
@@ -79,27 +79,27 @@ finished, a red cross means it failed.
 
 ### Phase 0 test checklist (for you)
 
-- [ ] The Releases page shows "Build OK" and a file `MicOn.apk`.
-- [ ] The app installs and opens on the phone.
-- [ ] The screen shows the word "MicOn" in the middle.
+- [x] The Releases page shows "Build OK" and a file `MicOn.apk`.
+- [x] The app installs and opens on the phone.
+- [x] The screen shows the word "MicOn" in the middle.
 
 ---
 
 ## Phase 1 — Speaking prototype
 
-Status: **domain part done; the Android part waits for the Phase 0 test**
+Status: **built on GitHub (version 0.2); waiting for the test on the phone**
 
 One hard-coded question. The app speaks, listens, and shows the transcript.
 
 Tasks:
 
 - [x] `TextSpeaker` and `SpeechToText` interfaces in `:domain`.
-- [ ] `AndroidTextSpeaker` (built-in text-to-speech).
-- [ ] `AndroidSpeechToText` (built-in speech recognizer, prefer offline).
-- [ ] Ask for the microphone permission.
-- [ ] One screen: the question text, a Start button, the live transcript,
+- [x] `AndroidTextSpeaker` (built-in text-to-speech).
+- [x] `AndroidSpeechToText` (built-in speech recognizer, prefer offline).
+- [x] Ask for the microphone permission.
+- [x] One screen: the question text, a Start button, the live transcript,
       the final transcript, a plain error message.
-- [ ] `AppContainer` for manual dependency injection.
+- [x] `AppContainer` for manual dependency injection.
 
 Done when (test on the phone):
 
